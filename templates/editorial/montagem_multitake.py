@@ -31,7 +31,7 @@ OPEN = px / "abertura.mp4"
 edl = json.load(open(E / "edl.json"))
 RANGES = [(r["start"], r["end"]) for r in edl["ranges"]]
 RANGES[-1] = (RANGES[-1][0], 86.75)  # respiro depois de "bolsas também" antes do plano final
-END = ("8137", 0.0, 3.35)
+END = ("final_seq", 0.0, 9.5)   # 8142 → 8129 → 8138 → 8137 em câmera lenta
 LOGO_HOLD = 1.3
 
 op_len = dur(OPEN)
@@ -55,7 +55,6 @@ INSERTS = [
     ("8142", 0.5, 2.0, 12.40, 0.4),            # "coleção especial"
     ("8141", 0.3, 1.9, 55.90, 0.4),            # "rasteira"
     ("glam_lento", 0.0, 4.4, 59.00, 0.7),      # "para quem também quer usar salto ou vai numa festa mais glamourosa" (câmera lenta, camada suave)
-    ("8134", 1.0, 2.2, 69.90, 0.4),            # "fechados e baixinhos" (cobre o corte seco)
     ("variedade_seq", 0.0, 4.5, 76.70, 0.4),   # "Então são várias opções que não se limitam apenas aos calçados"
 ]
 print(f"abertura 0–{op_len:.2f}s | fala {sp_start:.2f}–{sp_start+sp_len:.2f} | final {sp_start+end_rel:.2f} | "
