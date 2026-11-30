@@ -43,7 +43,14 @@ videos/<projeto>/            ← fora do git (.gitignore)
 Como o vídeo chega: anexo no chat (procure o arquivo enviado e copie para `videos/<projeto>/bruto.mp4`),
 link direto baixável (curl / yt-dlp — se o host for bloqueado pela rede, peça para liberar), ou
 commit no repositório para arquivos pequenos. O conector do Google Drive devolve base64 pelo
-contexto: não serve para vídeo.
+contexto: não serve para BAIXAR vídeo — mas serve para LISTAR pastas (`search_files` com
+`parentId = '<id da pasta>'`). Links do Drive compartilhados baixam direto com
+`curl -sSL "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`.
+
+Vídeos editoriais com vários takes (fala + takes de detalhe + logo, cliente Luz da Lua): ver
+`templates/editorial/montagem_multitake.py` — montagem em ffmpeg puro com abertura + headline PNG,
+inserções tela cheia com fade cruzado, plano final, logo, grade/grão e mix de voz+trilha. iPhone grava
+4K girado: gerar proxies 1080×1920 30 fps antes (`scale=1080:1920,fps=30`, CRF 15).
 
 ## Fase 1 — cortes (video-use)
 
