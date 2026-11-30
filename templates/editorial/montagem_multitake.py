@@ -17,6 +17,7 @@ px = P / "px"
 ap = argparse.ArgumentParser()
 ap.add_argument("--draft", action="store_true")
 ap.add_argument("-o", default=str(E / "final.mp4"))
+ap.add_argument("--headline", choices=["reveillon", "colecao", "nenhuma"], default="reveillon")
 args = ap.parse_args()
 
 FPS = 30
@@ -108,16 +109,20 @@ fc.append(f"[op][g]xfade=transition=fade:duration={X_SP}:offset={sp_start:.3f}[m
 # headline por cima da abertura (5 s)
 HL = E / "headline"
 L = HL_DUR + 0.2
-isc = I(HL / "scrim.png", loop=True, t=L)
-iti = I(HL / "titulo.png", loop=True, t=L)
-isu = I(HL / "sub.png", loop=True, t=L)
-fo = HL_DUR - 0.7
-fc.append(f"[{isc}:v]format=rgba,fps={FPS},fade=t=in:st=0.1:d=0.6:alpha=1,fade=t=out:st={fo:.2f}:d=0.7:alpha=1[sc]")
-fc.append(f"[{iti}:v]format=rgba,fps={FPS},fade=t=in:st=0.35:d=0.8:alpha=1,fade=t=out:st={fo-0.1:.2f}:d=0.7:alpha=1[ti]")
-fc.append(f"[{isu}:v]format=rgba,fps={FPS},fade=t=in:st=0.65:d=0.8:alpha=1,fade=t=out:st={fo-0.05:.2f}:d=0.7:alpha=1[su]")
-fc.append("[m1][sc]overlay=0:0:eof_action=pass[h1]")
-fc.append("[h1][ti]overlay=x=0:y='740+18*pow(1-min(1,max(0,(t-0.35)/0.9)),2)':eval=frame:eof_action=pass[h2]")
-fc.append("[h2][su]overlay=x=0:y='960+14*pow(1-min(1,max(0,(t-0.65)/0.9)),2)':eval=frame:eof_action=pass[h3]")
+if args.headline == "nenhuma":
+    fc.append("[m1]null[h3]")
+else:
+    tit, ty, sy = {"reveillon": ("titulo.png", 740, 960), "colecao": ("titulo_colecao.png", 650, 975)}[args.headline]
+    isc = I(HL / "scrim.png", loop=True, t=L)
+    iti = I(HL / tit, loop=True, t=L)
+    isu = I(HL / "sub.png", loop=True, t=L)
+    fo = HL_DUR - 0.7
+    fc.append(f"[{isc}:v]format=rgba,fps={FPS},fade=t=in:st=0.1:d=0.6:alpha=1,fade=t=out:st={fo:.2f}:d=0.7:alpha=1[sc]")
+    fc.append(f"[{iti}:v]format=rgba,fps={FPS},fade=t=in:st=0.35:d=0.8:alpha=1,fade=t=out:st={fo-0.1:.2f}:d=0.7:alpha=1[ti]")
+    fc.append(f"[{isu}:v]format=rgba,fps={FPS},fade=t=in:st=0.65:d=0.8:alpha=1,fade=t=out:st={fo-0.05:.2f}:d=0.7:alpha=1[su]")
+    fc.append("[m1][sc]overlay=0:0:eof_action=pass[h1]")
+    fc.append(f"[h1][ti]overlay=x=0:y='{ty}+18*pow(1-min(1,max(0,(t-0.35)/0.9)),2)':eval=frame:eof_action=pass[h2]")
+    fc.append(f"[h2][su]overlay=x=0:y='{sy}+14*pow(1-min(1,max(0,(t-0.65)/0.9)),2)':eval=frame:eof_action=pass[h3]")
 
 # logo (sem grade)
 il = I(P / "raw" / "logo.mov")
