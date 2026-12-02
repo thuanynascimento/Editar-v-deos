@@ -156,6 +156,13 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 - Pedidos de ajuste ("tira a animação do começo", "corta menos", "muda a cor"): editar
   `edl.json`/`index.html`/templates e re-renderizar só a fase necessária. Nunca re-transcrever.
 
+## Pedido "só legendar" (sem cortes, sem mexer no áudio)
+
+Converter a fonte direto para `edit/cortado.mp4` (1080x1920, fps inteiro, `-c:a copy`), `edl.json` com UM trecho
+cobrindo o vídeo todo, `prepare_hyperframes.py`, legendas, `hyperframes render` e mux com a trilha ORIGINAL
+(`-map 1:a:0 -c:a copy`). Não usar `render_final.py` aqui: ele normaliza o volume.
+Estilo da cliente IMO (referência em videos/legenda-01/referencia): `make_captions_elegante.py`.
+
 ## Personalização visual
 
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat
@@ -171,6 +178,7 @@ registrar aqui.
 | `prepare_hyperframes.py` | 2 | Monta projeto HyperFrames com o corte e palavras remapeadas |
 | `add_overlay.py` | 2 | Insere/lista/remove animações a partir dos templates |
 | `make_captions.py` | 2 | Legendas palavra a palavra com ênfase, posição e quebras ajustáveis |
+| `make_captions_elegante.py` | 2 | Legenda estilo IMO: frase pequena (Inter) palavra a palavra + palavra-chave grande em serifa (Playfair); `x@t` escolhe uma ocorrência |
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
