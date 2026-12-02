@@ -162,6 +162,12 @@ Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e font
 (embutida no HyperFrames). Se a usuária tiver cores/fonte da marca, trocar nos templates e
 registrar aqui.
 
+Marca IMO (Impulse Marketing Olfativo, reels-02): verde `#3E5A36`, dourado `#C2A878`, creme `#F4EDE0`.
+Legenda estilo da referência dela: Inter 46 px branca, palavra a palavra, ~57% da altura; ênfase em
+Playfair Display grande (linha pequena em Inter acima). Abertura em P&B, cortes secos, logo IMO no fim
+(take `final_logo.mov` como segunda source no edl.json). Gerador: `videos/reels-02/edit/build_overlays.py`
+(fora do git — copiar a lógica se precisar repetir).
+
 ## Ferramentas (`tools/`)
 
 | Script | Fase | O que faz |
