@@ -114,6 +114,7 @@ def main() -> None:
     ap.add_argument("--max-chars", type=int, default=30)
     ap.add_argument("--pause", type=float, default=0.30)
     ap.add_argument("--color", default="#FFFFFF")
+    ap.add_argument("--shadow", type=float, default=1.0, help="força da sombra (1 = suave; 1.4 p/ fundos claros)")
     args = ap.parse_args()
 
     hf = args.hf_dir.resolve()
@@ -143,7 +144,9 @@ def main() -> None:
             end = nxt
         spans[gi] = [round(spans[gi][0], 3), round(min(end, nxt, root_dur), 3)]
 
-    shadow = "0 2px 14px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.30)"
+    k = args.shadow
+    shadow = (f"0 2px {round(14 * k)}px rgba(0,0,0,{min(.45 * k, .9):.2f}), "
+              f"0 1px {round(3 * k)}px rgba(0,0,0,{min(.30 * k, .8):.2f})")
     groups_html, js = [], []
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
