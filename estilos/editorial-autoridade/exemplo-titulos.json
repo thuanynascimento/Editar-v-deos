@@ -1,0 +1,89 @@
+[
+ {
+  "tipo": "leve",
+  "texto": "30 segundos",
+  "at": 3.58,
+  "fim": 5.0,
+  "y": 19.5
+ },
+ {
+  "tipo": "destaque",
+  "apoio": "ou pelo",
+  "apoio_at": 8.32,
+  "texto": "valor",
+  "at": 8.96,
+  "fim": 10.05,
+  "y": 19.5
+ },
+ {
+  "tipo": "leve",
+  "texto": "competentes",
+  "at": 13.02,
+  "fim": 14.05,
+  "y": 19.5
+ },
+ {
+  "tipo": "destaque",
+  "apoio": "fazem uma lista de",
+  "apoio_at": 16.48,
+  "texto": "serviços",
+  "at": 17.62,
+  "fim": 18.4,
+  "y": 19.5
+ },
+ {
+  "tipo": "leve",
+  "texto": "diferenciam",
+  "at": 22.48,
+  "fim": 23.45,
+  "y": 22
+ },
+ {
+  "tipo": "destaque",
+  "apoio": "uma apresentação",
+  "apoio_at": 23.55,
+  "texto": "estratégica",
+  "at": 24.6,
+  "fim": 26.4,
+  "y": 19.5
+ },
+ {
+  "tipo": "leve",
+  "texto": "problema",
+  "at": 30.58,
+  "fim": 31.9,
+  "y": 19.5
+ },
+ {
+  "tipo": "destaque",
+  "apoio": "não precisa ser",
+  "apoio_at": 35.59,
+  "texto": "contada",
+  "at": 36.41,
+  "fim": 37.6,
+  "y": 19.5
+ },
+ {
+  "tipo": "leve",
+  "texto": "revise",
+  "at": 39.92,
+  "fim": 41.2,
+  "y": 19.5
+ },
+ {
+  "tipo": "leve",
+  "texto": "porquê",
+  "at": 45.14,
+  "fim": 46.3,
+  "y": 22
+ },
+ {
+  "tipo": "destaque",
+  "apoio": "situação deve",
+  "apoio_at": 46.86,
+  "texto": "lembrar de você",
+  "at": 48.4,
+  "fim": 49.6,
+  "y": 22
+ }
+]

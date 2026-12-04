@@ -156,6 +156,10 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 - Pedidos de ajuste ("tira a animação do começo", "corta menos", "muda a cor"): editar
   `edl.json`/`index.html`/templates e re-renderizar só a fase necessária. Nunca re-transcrever.
 
+Estilo "Editorial de Autoridade" (folha de estilo da cliente, dez/2026): receita completa em
+`estilos/editorial-autoridade/README.md` — zoom alternado (`zoom_cut.py`), títulos leve/destaque
+(`make_titles_editorial.py`), legenda Inter 40 px no peito, seca. A cliente NÃO quer fundo desfocado.
+
 ## Personalização visual
 
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat
@@ -174,4 +178,7 @@ registrar aqui.
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
+| `zoom_cut.py` | 1½ | Zoom alternado 1,18×/1,40× a cada corte, recortado do original 4K |
+| `blur_fundo.py` | 1½ | Fundo desfocado com pessoa nítida (precisa do recorte com alpha) |
+| `make_titles_editorial.py` | 2 | Títulos "leve" e "destaque" do estilo editorial (Poppins/Work Sans) |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
