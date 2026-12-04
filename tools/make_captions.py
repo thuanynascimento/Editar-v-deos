@@ -97,6 +97,9 @@ def main() -> None:
     ap.add_argument("--exclude", default="",
                     help="faixas 'ini-fim,ini-fim' (timeline do corte) cujas palavras NÃO viram legenda "
                          "(ex.: já aparecem num título grande)")
+    ap.add_argument("--shadow", default=None, help="text-shadow CSS (padrão: sombra preta suave)")
+    ap.add_argument("--fade", type=float, default=0.16, help="duração da entrada (s); 0.08 = corte seco")
+    ap.add_argument("--rise", type=float, default=18, help="subida na entrada (px); 0 = sem movimento")
     ap.add_argument("--lead", type=float, default=0.08, help="legenda aparece X s antes da 1ª palavra")
     args = ap.parse_args()
 
@@ -139,7 +142,7 @@ def main() -> None:
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
 
-    shadow = "none" if args.no_shadow else "0 3px 22px rgba(0,0,0,.38), 0 1px 3px rgba(0,0,0,.25)"
+    shadow = "none" if args.no_shadow else (args.shadow or "0 3px 22px rgba(0,0,0,.38), 0 1px 3px rgba(0,0,0,.25)")
     tt = "uppercase" if args.uppercase else "none"
     cap_h = round(size * 2.6)
     top = round(H * args.y / 100 - cap_h / 2)
@@ -148,7 +151,7 @@ def main() -> None:
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
         spans_html = []
-        js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {s:.3f});')
+        js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: {args.rise:g} }}, {{ opacity: 1, y: 0, duration: {args.fade:g}, ease: "power2.out" }}, {s:.3f});')
         for wi, w in enumerate(g):
             cls = "w e" if w["emph"] else "w"
             spans_html.append(f'<span id="{gid}-w{wi}" class="{cls}">{html.escape(w["text"])}</span>')
@@ -168,6 +171,13 @@ def main() -> None:
             if (hf / "assets" / "fonts" / f"montserrat-{wgt}-normal.woff2").exists():
                 font_faces += (f'    @font-face {{ font-family: "Montserrat"; font-weight: {wgt}; '
                                f'src: url("assets/fonts/montserrat-{wgt}-normal.woff2") format("woff2"); }}\n')
+    else:
+        # qualquer outra fonte: assets/fonts/<nome-com-hifens>-<peso>.woff2 (ex.: open-sauce-sans-500.woff2)
+        slug = re.sub(r"[^a-z0-9]+", "-", args.font.lower()).strip("-")
+        for wgt in sorted({args.weight, args.emph_weight}):
+            if (hf / "assets" / "fonts" / f"{slug}-{wgt}.woff2").exists():
+                font_faces += (f'    @font-face {{ font-family: "{args.font}"; font-weight: {wgt}; '
+                               f'src: url("assets/fonts/{slug}-{wgt}.woff2") format("woff2"); }}\n')
     comp = f"""<!-- Legendas geradas por tools/make_captions.py — edite o texto direto aqui ou rode o script de novo. -->
 <template>
   <style>
