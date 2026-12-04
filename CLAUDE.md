@@ -162,6 +162,7 @@ Folha: Poppins (destaques), Open Sauce Sans 500 40px (legenda, `--anim seco --sh
 Work Sans (linha pequena, branca e SEM etiqueta — preferência da usuária), fio navy #243347 sem borda, gold só na tela final. Fluxo: remove-background →
 `fundo_desfocado.py --closes ...` → copiar composto.mp4 para hyperframes/assets/video.mp4 →
 `make_destaques.py` (imprime o --exclude das legendas) → `make_captions.py` → render (`--musica-db 22`).
+Final: se termina em pergunta, a última palavra da legenda leva "?" (editar words.json); não terminar seco — manter ~1,5 s da pessoa olhando a câmera depois da fala + fade de ~1 s (imagem e som).
 Fontes: `npm pack @fontsource/{poppins,open-sauce-sans,work-sans}` extraídas em assets/fonts/<slug>/.
 
 ## Personalização visual
