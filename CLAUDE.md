@@ -180,6 +180,8 @@ registrar aqui.
 - Grade: `eq=contrast=0.96:brightness=0.015:saturation=0.95,colorbalance=rs=0.01:bs=-0.012:rm=0.012:bm=-0.01:rh=0.008:bh=-0.006,curves=all='0/0.03 0.5/0.51 1/0.98'`.
 - Música: piano/violão suave, `--musica-db 22`. auto_edl: usar `--keep-fillers` (ele cortava "um" e "Há" reais).
 - Música (MusicGen): download.pytorch.org é bloqueado; `pip install torch transformers accelerate scipy` do PyPI.
+  Gerar 50 s na CPU levou ~2 h e degradou depois de ~20 s (silêncio + ruído): gere 20 s e faça loop com
+  `acrossfade=d=3` até a duração; confira o espectrograma (`showspectrumpic`) antes de usar.
 
 ## Ferramentas (`tools/`)
 
