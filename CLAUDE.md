@@ -158,6 +158,11 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 
 ## Personalização visual
 
+Folhas de estilo de referência em `estilos/` (ex.: `estilos/clean-clinica.md` — consultório bege,
+legenda Poppins discreta, palavras-chave grandes, close alternado). Quando a usuária pedir "no
+estilo X", seguir a folha correspondente.
+
+
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat
 (embutida no HyperFrames). Se a usuária tiver cores/fonte da marca, trocar nos templates e
 registrar aqui.
