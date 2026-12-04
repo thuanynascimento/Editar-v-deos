@@ -39,6 +39,8 @@ python tools/zoom_cut.py $P/edit --zooms 1.18,1.40 --cx 0.55 --head 0.405 --head
 
 ## 3. Imagem
 
+> **Preferência da cliente (2026-12-04): fundo SEM desfoque.** Pular `remove-background` e `blur_fundo.py`; usar `cortado_zoom.mp4` direto no `prepare_hyperframes.py --video`. Se a cabeça estiver alta no bruto, subir os títulos (`"y"`: leve ~15.5, destaque ~11.5).
+
 | Item | Regra |
 |---|---|
 | Fundo | **Desfocado** (modo retrato): `gblur sigma 14` a 1080 px, pessoa nítida por cima (recorte com alpha, borda suavizada 1,5 px). A mesa/notebook também desfocam. |
