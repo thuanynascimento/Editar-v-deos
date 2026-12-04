@@ -161,6 +161,8 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 Folhas de estilo de referência em `estilos/` (ex.: `estilos/clean-clinica.md` — consultório bege,
 legenda Poppins discreta, palavras-chave grandes, close alternado). Quando a usuária pedir "no
 estilo X", seguir a folha correspondente.
+Cliente **Paula Costa** → `estilos/paula-costa-elegante-natural.md` (navy/gold/bege, Poppins +
+Open Sauce + Work Sans, fundo com desfoque suave via recorte).
 
 
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat
