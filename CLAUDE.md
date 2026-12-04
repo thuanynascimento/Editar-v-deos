@@ -123,6 +123,12 @@ remove-background: se falhar instalando onnxruntime-node, rode
 Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 `colorbalance=rs=-0.045:gs=0.015:bs=0.03:rm=0.015:gm=0.006:bm=-0.015:rh=0.036:gh=0.012:bh=-0.036,eq=saturation=1.05:contrast=1.03`.
 
+Estilo "minimal de autoridade" (referência videos/reels-02/referencia): legenda pequena Poppins 500 no peito
+(`make_captions.py --font Poppins --weight 500 --emph-weight 500 --size 46 --y 61 --max-words 3 --max-chars 18 --exclude <faixas dos títulos>`),
+títulos no alto com `make_titulos_minimal.py $H titulos.json --y 15.5 --zoom 1.13` (imprime o `--exclude`), cortes bem secos (`--max-gap 0.3`).
+Fontes: `npm pack @fontsource/poppins @fontsource/work-sans` → `assets/fonts/poppins-<peso>-normal.woff2`, `work-sans-400-normal.woff2`.
+Vídeos do Drive: `gdown --json <pasta>` lista os ids; baixar com curl em `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`.
+
 Verificar e olhar antes de renderizar:
 ```bash
 cd $H && npx hyperframes check && npx hyperframes snapshot --at 2.5,7.5,14.9
@@ -173,5 +179,6 @@ registrar aqui.
 | `make_captions.py` | 2 | Legendas palavra a palavra com ênfase, posição e quebras ajustáveis |
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
+| `make_titulos_minimal.py` | 2 | Títulos minimal (Poppins Light / kicker Work Sans + Poppins Bold sublinhado) + zoom alternado nos cortes — estilo reels-02 |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
