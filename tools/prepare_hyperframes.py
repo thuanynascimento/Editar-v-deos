@@ -70,6 +70,13 @@ def remap_words(edl: dict, edit_dir: Path, seg_durs: list[float]) -> list[dict]:
         for w in cache[src]:
             if w["end"] <= a or w["start"] >= b:
                 continue
+            # palavra que atravessa um corte: fica só no trecho com maior sobreposição
+            # (senão aparece duplicada, ex.: "Muitas Muitas")
+            ov = min(w["end"], b) - max(w["start"], a)
+            if any(o is not r and o["source"] == src
+                   and min(w["end"], o["end"]) - max(w["start"], o["start"]) > ov
+                   for o in edl["ranges"]):
+                continue
             s = max(w["start"], a) - a + offset
             e = min(w["end"], b) - a + offset
             out.append({"id": f"w{len(out)}", "text": w["text"].strip(),

@@ -37,8 +37,9 @@ def norm(t: str) -> str:
 FILLERS = {"hum", "humm", "hm", "ahn", "ah", "eh", "e", "ee", "eee", "han", "uhm", "um", "uh",
            "hã", "ha", "tipo", "ne"}
 # Só tratamos como filler se a palavra estiver isolada por pausa ou repetida; "e"/"tipo"/"né"
-# são palavras reais. Fillers "puros" (sem significado) são cortados sempre:
-PURE_FILLERS = {"hum", "humm", "hm", "ahn", "ah", "ee", "eee", "han", "uhm", "um", "uh", "ha"}
+# são palavras reais. Fillers "puros" (sem significado) são cortados sempre.
+# "um" (artigo) e "há" (verbo) NÃO entram: em português são palavras comuns.
+PURE_FILLERS = {"hum", "humm", "hm", "ahn", "ah", "ee", "eee", "han", "uhm", "uh"}
 
 
 def probe_duration(video: Path) -> float:
