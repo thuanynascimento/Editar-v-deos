@@ -10,7 +10,7 @@ falado parecido, siga esta folha do começo ao fim. Prévia visual: `folha-de-es
 
 ## 1. A ideia em uma frase
 
-Elegante e sóbrio: **fundo desfocado, pessoa nítida, texto branco pequeno e fino**, uma palavra-chave
+Elegante e sóbrio: **cenário nítido (sem desfoque — preferência da cliente), texto branco pequeno e fino**, uma palavra-chave
 por vez no alto da tela, sem cores chamativas, sem emojis, sem efeitos sonoros, sem música alta.
 
 ## 2. Cortes e ritmo
@@ -41,7 +41,7 @@ python tools/zoom_cut.py $P/edit --zooms 1.18,1.40 --cx 0.55 --head 0.405 --head
 
 | Item | Regra |
 |---|---|
-| Fundo | **Desfocado** (modo retrato): `gblur sigma 14` a 1080 px, pessoa nítida por cima (recorte com alpha, borda suavizada 1,5 px). A mesa/notebook também desfocam. |
+| Fundo | **Nítido, SEM desfoque** — a cliente pediu assim (reels-02, 2026-12-04), embora a referência tenha desfoque. Só desfocar se ela pedir: `blur_fundo.py` (gblur sigma 14, recorte com borda 1,5 px). |
 | Cor | Natural, levemente fria/esverdeada nos realces, pele preservada. Sem filtro forte. |
 | Formato | 1080×1920, 24 fps, H.264, áudio −14 LUFS. |
 
@@ -113,7 +113,7 @@ ruído, `tools/denoise.py`; música só se a cliente pedir (18 dB abaixo da voz)
 
 1. `transcribe.py` → `pack_transcripts.py` → `auto_edl.py --auto-repeats --drop ...` (revisar)
 2. `render.py ... --fps 24` (gera o áudio e o corte base)
-3. `zoom_cut.py` (punch-in a partir do 4K) → `remove-background` → `blur_fundo.py --hf`
+3. `zoom_cut.py` (punch-in a partir do 4K) → copiar para `hyperframes/assets/video.mp4` com `-g 24` (desfoque só se pedido: `remove-background` → `blur_fundo.py --hf`)
 4. `prepare_hyperframes.py` (palavras na timeline do corte; conferir palavras duplicadas na emenda)
 5. `make_titles_editorial.py` → `make_captions.py --exclude ...`
 6. `hyperframes check` + `snapshot` → `render_final.py`

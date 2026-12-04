@@ -113,8 +113,8 @@ Cada pasta em `estilos/` é um estilo completo medido de uma referência da clie
 todos os valores + comandos, `folha-de-estilo.html/.png` visual, `titulos.exemplo.json`).
 Quando ela pedir "o mesmo estilo" ou mandar vídeo parecido, siga a folha do começo ao fim.
 
-- **`estilos/editorial-autoridade/`** (reels-02, vídeo no escritório): fundo desfocado
-  (`blur_fundo.py`), zoom alternado a cada corte a partir do 4K (`zoom_cut.py`), títulos Poppins
+- **`estilos/editorial-autoridade/`** (reels-02, vídeo no escritório): fundo NÍTIDO (a cliente não
+  quer desfoque; `blur_fundo.py` só se ela pedir), zoom alternado a cada corte a partir do 4K (`zoom_cut.py`), títulos Poppins
   leve/destaque com sublinhado azul-marinho (`make_titles_editorial.py`), legenda Inter 500 40 px
   no peito que some durante os títulos. **É o estilo atual da cliente.**
 
