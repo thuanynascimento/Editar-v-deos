@@ -123,6 +123,18 @@ remove-background: se falhar instalando onnxruntime-node, rode
 Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 `colorbalance=rs=-0.045:gs=0.015:bs=0.03:rm=0.015:gm=0.006:bm=-0.015:rh=0.036:gh=0.012:bh=-0.036,eq=saturation=1.05:contrast=1.03`.
 
+Estilo "autoridade minimalista" (referência em videos/reels-02/referencia; projeto reels-02):
+```bash
+python tools/blur_fundo.py $P/edit --sigma 14 --nitido-abaixo 1560     # depois do remove-background
+python tools/make_toptitles.py $H $H/topo.json      # títulos no topo; imprime o --exclude das legendas
+python tools/make_captions.py $H --font Poppins --weight 500 --emph-weight 500 --size 38 --y 63.5 \
+    --max-words 3 --max-chars 20 --rise 0 --fade 0.08 --tracking 0 --lead 0.04 --exclude <saída acima>
+```
+Zoom 1,0↔1,22 alternando nos pontos de corte (`tlm.set("#base", {scale})` no index.html), sem música,
+grade `colorchannelmixer=rr=1.09:gg=1.055:bb=0.99`. Fontes Poppins em `assets/fonts/poppins-<peso>-normal.woff2`
+(npm pack @fontsource/poppins). Depois do prepare_hyperframes, conferir words.json: palavra na fronteira
+de dois cortes pode sair duplicada.
+
 Verificar e olhar antes de renderizar:
 ```bash
 cd $H && npx hyperframes check && npx hyperframes snapshot --at 2.5,7.5,14.9
@@ -174,4 +186,6 @@ registrar aqui.
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
+| `make_toptitles.py` | 2 | Títulos minimalistas no topo (Poppins) + exclusões para as legendas |
+| `blur_fundo.py` | 2 | Desfoque do fundo (modo retrato) com o recorte da pessoa |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |

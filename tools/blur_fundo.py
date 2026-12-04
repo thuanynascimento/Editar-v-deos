@@ -41,7 +41,7 @@ def main():
     fc = (f"{m};[0:v]split[a][b];[a]gblur=sigma={args.sigma}[bg];"
           f"[b][mask]alphamerge[fg];[bg][fg]overlay=format=auto,format=yuv420p[v]")
     out = hf_assets / "video.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-stats", "-y", "-i", str(src), "-c:v", "libvpx-vp9", "-i", str(matte),
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-c:v", "libvpx-vp9", "-i", str(matte),
            "-filter_complex", fc, "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-crf", "16",
            "-preset", "medium", "-c:a", "copy", "-r", "24", str(out)]
     subprocess.run(cmd, check=True)
