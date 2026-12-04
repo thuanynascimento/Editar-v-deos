@@ -107,7 +107,18 @@ Padrão: Montserrat branca sem contorno (sombra suave), centralizada, `--y` = ce
 da altura, `--width 72–78` para não invadir os botões do Reels. Grupos de até 4 palavras/22
 caracteres. Reels: `check --safe-zone reels` (a área do TikTok é mais estreita à direita).
 
-Estilo "Reels de autoridade" (referência da cliente em videos/reels-01/referencia):
+### Folhas de estilo (`estilos/`)
+
+Cada pasta em `estilos/` é um estilo completo medido de uma referência da cliente (README.md com
+todos os valores + comandos, `folha-de-estilo.html/.png` visual, `titulos.exemplo.json`).
+Quando ela pedir "o mesmo estilo" ou mandar vídeo parecido, siga a folha do começo ao fim.
+
+- **`estilos/editorial-autoridade/`** (reels-02, vídeo no escritório): fundo desfocado
+  (`blur_fundo.py`), zoom alternado a cada corte a partir do 4K (`zoom_cut.py`), títulos Poppins
+  leve/destaque com sublinhado azul-marinho (`make_titles_editorial.py`), legenda Inter 500 40 px
+  no peito que some durante os títulos. **É o estilo atual da cliente.**
+
+Estilo "Reels de autoridade" neon (referência antiga da cliente em videos/reels-01/referencia):
 ```bash
 python tools/make_titles.py $H titulos.json --accent "#5CE1E6"   # PALAVRA neon + manuscrito; "fim"
 node_modules/.bin/hyperframes remove-background $P/edit/cortado.mp4 -o $P/edit/recorte/pessoa.webm --quality best
@@ -175,3 +186,6 @@ registrar aqui.
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
+| `zoom_cut.py` | 1 | Refaz o corte a partir do 4K com zoom alternado por trecho (punch-in) |
+| `blur_fundo.py` | 1½ | Fundo desfocado com a pessoa nítida (usa o recorte do remove-background) |
+| `make_titles_editorial.py` | 2 | Títulos "leve" (Poppins Light) e "destaque" (kicker + Poppins Bold sublinhado) |

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Folha de estilo — Editorial de Autoridade</title>
+<style>
+  @font-face { font-family: "Poppins"; font-weight: 300; src: url("fonts/poppins-300-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Poppins"; font-weight: 700; src: url("fonts/poppins-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Work Sans"; font-weight: 400; src: url("fonts/work-sans-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 500; src: url("fonts/inter-500-normal.woff2") format("woff2"); }
+  :root { --ink: #1d232e; --muted: #6b7280; --line: #233045; --paper: #f6f4f0; --card: #ffffff; --rule: #e4e0d8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1600px; background: var(--paper); color: var(--ink); font-family: "Inter", sans-serif; font-weight: 500; padding: 72px 80px 80px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid var(--ink); padding-bottom: 28px; margin-bottom: 44px; }
+  header .k { font-family: "Work Sans"; letter-spacing: .14em; text-transform: uppercase; font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  header h1 { font-family: "Poppins"; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -.01em; }
+  header h1 span { font-weight: 300; }
+  header p { max-width: 520px; font-size: 17px; line-height: 1.5; color: #3b4350; text-align: right; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 30px 32px; }
+  .card h2 { font-family: "Work Sans"; font-weight: 400; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+  .card h3 { font-family: "Poppins"; font-weight: 700; font-size: 22px; margin-bottom: 6px; }
+  .spec { font-size: 15px; line-height: 1.6; color: #3b4350; }
+  .spec b { color: var(--ink); }
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+  /* amostras tipográficas sobre fundo "vídeo" */
+  .stage { background: linear-gradient(160deg, #5f7468 0%, #8b9a8e 45%, #b9a184 100%); border-radius: 10px; padding: 34px 20px; text-align: center; color: #fff; margin: 6px 0 18px; text-shadow: 0 2px 14px rgba(0,0,0,.28); }
+  .leve { font-family: "Poppins"; font-weight: 300; font-size: 44px; line-height: 1.1; }
+  .kick { font-family: "Work Sans"; font-weight: 400; font-size: 17px; letter-spacing: .06em; }
+  .big { font-family: "Poppins"; font-weight: 700; font-size: 46px; line-height: 1; display: inline-block; position: relative; padding-bottom: 11px; margin-top: 4px; }
+  .big::after { content: ""; position: absolute; left: 17.5%; width: 65%; bottom: 0; height: 3px; border-radius: 2px; background: var(--line); }
+  .cap { font-family: "Inter"; font-weight: 500; font-size: 30px; text-shadow: 0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); }
+  /* paleta */
+  .sw { display: flex; gap: 14px; }
+  .sw div { flex: 1; }
+  .sw i { display: block; height: 86px; border-radius: 10px; border: 1px solid var(--rule); margin-bottom: 10px; }
+  .sw small { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
+  /* mapa da tela */
+  .map { position: relative; width: 270px; height: 480px; border-radius: 18px; overflow: hidden; margin: 0 auto;
+    background: linear-gradient(180deg, #6d7f73 0%, #92a094 40%, #a08a6e 100%); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+  .map .person { position: absolute; left: 50%; transform: translateX(-46%); bottom: 0; width: 190px; height: 330px;
+    background: radial-gradient(ellipse 42px 52px at 50% 70px, #e8c3a6 98%, transparent 100%),
+                radial-gradient(ellipse 95px 150px at 50% 250px, #f4f1ec 98%, transparent 100%); }
+  .map .z { position: absolute; left: 0; right: 0; text-align: center; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+  .map .zk { top: calc(17.9% - 8px); font-family: "Work Sans"; font-size: 10px; letter-spacing: .06em; }
+  .map .zb { top: calc(17.9% + 7px); font-family: "Poppins"; font-weight: 700; font-size: 26px; }
+  .map .zc { top: calc(63.5% - 8px); font-family: "Inter"; font-size: 11px; text-shadow: 0 0 6px rgba(0,0,0,.7); }
+  .map .tick { position: absolute; right: 0; width: 46px; border-top: 1px dashed rgba(255,255,255,.9); font-size: 10px; color: #fff; text-align: right; padding-right: 4px; }
+  .maprow { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: #3b4350; }
+  td:first-child { color: var(--ink); width: 42%; padding-right: 14px; }
+  /* timeline */
+  .tl { position: relative; height: 150px; margin-top: 8px; }
+  .tl .axis { position: absolute; left: 0; right: 0; top: 118px; border-top: 1px solid #c9c3b8; }
+  .tl .bar { position: absolute; height: 26px; border-radius: 6px; font-size: 12px; color: #fff; padding: 5px 8px; white-space: nowrap; overflow: hidden; }
+  .tl .cap { background: #9aa3ad; top: 78px; font-family: "Inter"; font-size: 12px; text-shadow: none; }
+  .tl .ti { background: var(--line); top: 30px; }
+  .tl .lab { position: absolute; font-size: 12px; color: var(--muted); top: 126px; }
+  .stills { display: flex; gap: 18px; justify-content: space-between; }
+  .stills figure { flex: 1; }
+  .stills img { width: 100%; border-radius: 10px; display: block; }
+  .stills figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  .donts { columns: 2; font-size: 15px; line-height: 1.7; color: #3b4350; }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="k">Folha de estilo · Reels falado</div>
+    <h1>Editorial <span>de</span> Autoridade</h1>
+  </div>
+  <p>Elegante e sóbrio: fundo desfocado, pessoa nítida, texto branco fino e pequeno, uma palavra-chave por vez no alto da tela. Medido quadro a quadro no vídeo de referência.</p>
+</header>
+
+<div class="grid">
+
+  <section class="card span2">
+    <h2>Tipografia</h2>
+    <div class="grid" style="grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px;">
+      <div>
+        <h3>Título "leve"</h3>
+        <div class="stage"><div class="leve" style="white-space:nowrap">trajetória sólida</div></div>
+        <div class="spec"><b>Poppins Light 300 · 88 px</b> · branco · minúsculas · centro a 22% da altura. Para uma palavra forte isolada.</div>
+      </div>
+      <div>
+        <h3>Título "destaque"</h3>
+        <div class="stage"><div class="kick">hora de rever o seu</div><div class="big">posicionamento</div></div>
+        <div class="spec"><b>Work Sans 400 · 38 px · +0,06 em</b> (frase de apoio) + <b>Poppins Bold 700 · 103 px</b> (palavra) + sublinhado azul-marinho 3 px, 65% da palavra.</div>
+      </div>
+      <div class="span2" style="grid-column: span 2;">
+        <h3>Legenda</h3>
+        <div class="stage" style="padding: 22px"><div class="cap">saberia explicar por</div></div>
+        <div class="spec"><b>Inter Medium 500 · 40 px</b> · branco · 1 a 3 palavras · centro a 63,5% da altura (peito) · entra e sai seco · sem destaque de cor. <b>Some enquanto um título está na tela.</b> Sobre roupa clara: sombra escura difusa para ler.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Mapa da tela (1080 × 1920)</h2>
+    <div class="map">
+      <div class="person"></div>
+      <div class="z zk">frase de apoio</div>
+      <div class="z zb">palavra</div>
+      <div class="z zc">legenda curta aqui</div>
+      <div class="tick" style="top:17.9%">18%</div>
+      <div class="tick" style="top:22.1%">22%</div>
+      <div class="tick" style="top:30.5%">cabeça</div>
+      <div class="tick" style="top:63.5%">63,5%</div>
+    </div>
+    <p class="spec" style="margin-top:16px">Títulos sempre <b>acima da cabeça</b>, nunca no rosto. Legenda no peito.</p>
+  </section>
+
+  <section class="card">
+    <h2>Paleta</h2>
+    <div class="sw">
+      <div><i style="background:#FFFFFF"></i><small><b>#FFFFFF</b><br>todo o texto</small></div>
+      <div><i style="background:#233045"></i><small><b>#233045</b><br>sublinhado</small></div>
+      <div><i style="background:rgba(0,0,0,.35)"></i><small><b>sombra</b><br>preto 28–55%</small></div>
+    </div>
+    <p class="spec" style="margin-top:18px">Nenhuma cor de destaque, nenhum neon. Cor do vídeo natural, levemente fria nos realces.</p>
+  </section>
+
+  <section class="card">
+    <h2>Cortes e enquadramento</h2>
+    <table>
+      <tr><td>Ritmo</td><td>natural, pausas &gt; 0,45 s saem</td></tr>
+      <tr><td>Repetição</td><td>fica a última tentativa</td></tr>
+      <tr><td>Zoom a cada corte</td><td>alterna <b>normal 1,18×</b> ↔ <b>fechado 1,40×</b> (seco)</td></tr>
+      <tr><td>Cabeça (topo)</td><td>32% · 29% da altura</td></tr>
+      <tr><td>Transições</td><td>nenhuma, só corte seco</td></tr>
+      <tr><td>Final</td><td>1,5–4 s da pessoa em silêncio, sem texto</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Imagem e som</h2>
+    <table>
+      <tr><td>Fundo</td><td><b>desfocado</b> (modo retrato, blur 14 px), pessoa nítida</td></tr>
+      <tr><td>Formato</td><td>1080 × 1920 · 24 fps</td></tr>
+      <tr><td>Voz</td><td>limpa, −14 LUFS</td></tr>
+      <tr><td>Música / efeitos</td><td>nenhum (só se pedido)</td></tr>
+      <tr><td>Duração</td><td>45–60 s</td></tr>
+    </table>
+  </section>
+
+  <section class="card span3">
+    <h2>Movimento e tempo (exemplo de 6 segundos)</h2>
+    <div class="tl">
+      <div class="bar cap" style="left:0%; width:14%">Se alguém fosse</div>
+      <div class="bar ti" style="left:15%; width:11%">indicar</div>
+      <div class="bar cap" style="left:27%; width:15%">você hoje,</div>
+      <div class="bar cap" style="left:43%; width:22%">saberia explicar por</div>
+      <div class="bar ti" style="left:66%; width:10%; background:#7c8796">justamente o seu</div>
+      <div class="bar ti" style="left:76%; width:14%">trabalho?</div>
+      <div class="axis"></div>
+      <div class="lab" style="left:0">0 s</div><div class="lab" style="left:33%">2 s</div><div class="lab" style="left:66%">4 s</div><div class="lab" style="right:0">6 s</div>
+    </div>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 6px">
+      <div class="spec"><b>Entrada do título:</b> fade + desfoque, 0,2 s, exatamente na palavra falada.</div>
+      <div class="spec"><b>Destaque:</b> a frase de apoio entra quando começa a ser dita; a palavra 0,5–1,2 s depois; o sublinhado desenha da esquerda (0,45 s).</div>
+      <div class="spec"><b>Duração:</b> leve 0,8–1,5 s · destaque 1,5–2,2 s · saída 0,18 s.</div>
+      <div class="spec"><b>Frequência:</b> um título a cada ~4 s, alternando leve e destaque; o último é sempre um destaque.</div>
+    </div>
+  </section>
+
+  <section class="card span3" id="stills">
+    <h2>No vídeo</h2>
+    <div class="stills">
+      <!-- STILLS -->
+    </div>
+  </section>
+
+  <section class="card span3">
+    <h2>Não fazer</h2>
+    <div class="donts">
+      • Texto em caixa alta, negrito na legenda ou palavras coloridas<br>
+      • Título e legenda ao mesmo tempo<br>
+      • Título sobre o rosto<br>
+      • Emojis, ícones, setas, stickers<br>
+      • Transições (zoom animado, deslize, flash)<br>
+      • Música alta ou efeitos sonoros<br>
+      • Legendas longas (mais de 3 palavras)<br>
+      • Encerrar cortando no meio da última palavra
+    </div>
+  </section>
+</div>
+<footer>Ferramentas: tools/zoom_cut.py · tools/blur_fundo.py · tools/make_titles_editorial.py · tools/make_captions.py — detalhes técnicos em estilos/editorial-autoridade/README.md</footer>
+</body>
+</html>

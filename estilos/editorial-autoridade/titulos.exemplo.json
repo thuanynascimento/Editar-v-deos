@@ -1,0 +1,107 @@
+[
+ {
+  "id": "t01",
+  "style": "leve",
+  "text": "conheceu",
+  "start": 1.33,
+  "end": 2.25
+ },
+ {
+  "id": "t02",
+  "style": "leve",
+  "text": "conexões",
+  "start": 4.32,
+  "end": 5.25
+ },
+ {
+  "id": "t03",
+  "style": "destaque",
+  "kicker": "o momento do seu",
+  "big": "negócio?",
+  "start": 7.95,
+  "big_at": 8.85,
+  "end": 9.36
+ },
+ {
+  "id": "t04",
+  "style": "leve",
+  "text": "intenção",
+  "start": 11.8,
+  "end": 12.85
+ },
+ {
+  "id": "t05",
+  "style": "destaque",
+  "kicker": "que valor você pode",
+  "big": "oferecer",
+  "start": 17.32,
+  "big_at": 18.52,
+  "end": 19.4
+ },
+ {
+  "id": "t06",
+  "style": "leve",
+  "text": "parceria",
+  "start": 23.45,
+  "end": 24.6
+ },
+ {
+  "id": "t07",
+  "style": "destaque",
+  "kicker": "uma troca de",
+  "big": "conhecimento",
+  "start": 25.62,
+  "big_at": 26.16,
+  "end": 27.25
+ },
+ {
+  "id": "t08",
+  "style": "destaque",
+  "kicker": "isso exige",
+  "big": "reciprocidade",
+  "start": 31.05,
+  "big_at": 32.32,
+  "end": 33.6
+ },
+ {
+  "id": "t09",
+  "style": "leve",
+  "text": "autoridade",
+  "start": 36.92,
+  "end": 37.95
+ },
+ {
+  "id": "t10",
+  "style": "destaque",
+  "kicker": "a rede de",
+  "big": "relacionamentos",
+  "start": 39.05,
+  "big_at": 39.6,
+  "end": 40.55
+ },
+ {
+  "id": "t11",
+  "style": "leve",
+  "text": "influenciam",
+  "start": 45.4,
+  "end": 46.45
+ },
+ {
+  "id": "t12",
+  "style": "destaque",
+  "kicker": "como o mercado",
+  "big": "percebe você",
+  "start": 47.22,
+  "big_at": 48.35,
+  "end": 49.42
+ },
+ {
+  "id": "t13",
+  "style": "destaque",
+  "kicker": "como está a sua",
+  "big": "rede de conexões?",
+  "start": 49.98,
+  "big_at": 51.08,
+  "end": 53.3
+ }
+]
