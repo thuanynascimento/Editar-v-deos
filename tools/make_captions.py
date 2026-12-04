@@ -54,7 +54,7 @@ def group_words(words, max_words, max_chars, pause, breaks):
     # evita grupo de uma palavra só curtinha pendurada: junta ao anterior se couber
     merged = []
     for g in groups:
-        if merged and len(g) == 1 and len(g[0]["text"]) <= 3 and merged[-1][-1]["text"][-1] not in ".?!":
+        if merged and len(g) == 1 and len(g[0]["text"]) <= 3 and not g[0].get("_cut_before") and merged[-1][-1]["text"][-1] not in ".?!":
             if len(" ".join(x["text"] for x in merged[-1] + g)) <= max_chars + 4:
                 merged[-1] = merged[-1] + g
                 continue
@@ -94,6 +94,9 @@ def main() -> None:
     ap.add_argument("--pause", type=float, default=0.18, help="pausa que quebra o grupo (s)")
     ap.add_argument("--uppercase", action="store_true")
     ap.add_argument("--no-shadow", action="store_true", help="tira até a sombra suave")
+    ap.add_argument("--shadow", default="", help="text-shadow CSS personalizado (ex.: folha de estilo da marca)")
+    ap.add_argument("--anim", choices=["sobe", "seco"], default="sobe",
+                    help="entrada do grupo: 'sobe' (padrão) ou 'seco' (fade de 80 ms, sem movimento)")
     ap.add_argument("--exclude", default="",
                     help="faixas 'ini-fim,ini-fim' (timeline do corte) cujas palavras NÃO viram legenda "
                          "(ex.: já aparecem num título grande)")
@@ -134,12 +137,12 @@ def main() -> None:
         if nxt - spans[gi][1] < 0.6:
             end = nxt
         for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
+            if spans[gi][0] < a < end:
                 end = a
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
 
-    shadow = "none" if args.no_shadow else "0 3px 22px rgba(0,0,0,.38), 0 1px 3px rgba(0,0,0,.25)"
+    shadow = "none" if args.no_shadow else (args.shadow or "0 3px 22px rgba(0,0,0,.38), 0 1px 3px rgba(0,0,0,.25)")
     tt = "uppercase" if args.uppercase else "none"
     cap_h = round(size * 2.6)
     top = round(H * args.y / 100 - cap_h / 2)
@@ -148,7 +151,10 @@ def main() -> None:
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
         spans_html = []
-        js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {s:.3f});')
+        if args.anim == "seco":
+            js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.08, ease: "none" }}, {s:.3f});')
+        else:
+            js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {s:.3f});')
         for wi, w in enumerate(g):
             cls = "w e" if w["emph"] else "w"
             spans_html.append(f'<span id="{gid}-w{wi}" class="{cls}">{html.escape(w["text"])}</span>')
@@ -156,7 +162,8 @@ def main() -> None:
                 t = max(s, w["start"])
                 js.append(f'tl.fromTo("#{gid}-w{wi}", {{ y: 0, scale: 1 }}, {{ y: -10, scale: 1.04, duration: 0.14, ease: "power2.out", '
                           f'yoyo: true, repeat: 1 }}, {t:.3f});')
-        js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: 0.1, ease: "power2.in" }}, {max(s, e - 0.1):.3f});')
+        fo = 0.06 if args.anim == "seco" else 0.1
+        js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: {fo}, ease: "power2.in" }}, {max(s, e - fo):.3f});')
         groups_html.append(
             f'    <div id="{gid}" class="clip grp" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0">'
             f'<div id="{gid}-in" class="in">{" ".join(spans_html)}</div></div>')
@@ -168,6 +175,15 @@ def main() -> None:
             if (hf / "assets" / "fonts" / f"montserrat-{wgt}-normal.woff2").exists():
                 font_faces += (f'    @font-face {{ font-family: "Montserrat"; font-weight: {wgt}; '
                                f'src: url("assets/fonts/montserrat-{wgt}-normal.woff2") format("woff2"); }}\n')
+    else:
+        # fontes do fontsource extraídas em assets/fonts/<slug>/package/files/ (npm pack @fontsource/<slug>)
+        slug = re.sub(r"[^a-z0-9]+", "-", args.font.lower()).strip("-")
+        for wgt in sorted({args.weight, args.emph_weight}):
+            f = hf / "assets" / "fonts" / slug / "package" / "files" / f"{slug}-latin-{wgt}-normal.woff2"
+            if f.exists():
+                rel = f.relative_to(hf).as_posix()
+                font_faces += (f'    @font-face {{ font-family: "{args.font}"; font-weight: {wgt}; '
+                               f'src: url("{rel}") format("woff2"); }}\n')
     comp = f"""<!-- Legendas geradas por tools/make_captions.py — edite o texto direto aqui ou rode o script de novo. -->
 <template>
   <style>

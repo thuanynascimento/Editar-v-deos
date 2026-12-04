@@ -156,6 +156,14 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 - Pedidos de ajuste ("tira a animação do começo", "corta menos", "muda a cor"): editar
   `edl.json`/`index.html`/templates e re-renderizar só a fase necessária. Nunca re-transcrever.
 
+## Cliente Paula Costa — "Elegante e natural"
+
+Folha: Poppins (destaques), Open Sauce Sans 500 40px (legenda, `--anim seco --shadow "0 2px 12px rgba(36,51,71,.35)"`),
+Work Sans (linha pequena), navy #243347, gold só na tela final. Fluxo: remove-background →
+`fundo_desfocado.py --closes ...` → copiar composto.mp4 para hyperframes/assets/video.mp4 →
+`make_destaques.py` (imprime o --exclude das legendas) → `make_captions.py` → render (`--musica-db 22`).
+Fontes: `npm pack @fontsource/{poppins,open-sauce-sans,work-sans}` extraídas em assets/fonts/<slug>/.
+
 ## Personalização visual
 
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat
@@ -174,4 +182,6 @@ registrar aqui.
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
+| `make_destaques.py` | 2 | Destaques "conceito"/"impacto" (estilo Elegante e natural, Paula Costa) a partir de JSON |
+| `fundo_desfocado.py` | 2 | Fundo desfocado sem halo (pessoa nítida pelo recorte) + closes com corte seco → composto.mp4 |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
