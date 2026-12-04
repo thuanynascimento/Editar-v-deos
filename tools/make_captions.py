@@ -54,7 +54,8 @@ def group_words(words, max_words, max_chars, pause, breaks):
     # evita grupo de uma palavra só curtinha pendurada: junta ao anterior se couber
     merged = []
     for g in groups:
-        if merged and len(g) == 1 and len(g[0]["text"]) <= 3 and merged[-1][-1]["text"][-1] not in ".?!":
+        if (merged and len(g) == 1 and len(g[0]["text"]) <= 3 and merged[-1][-1]["text"][-1] not in ".?!"
+                and not g[0].get("_cut_before")):
             if len(" ".join(x["text"] for x in merged[-1] + g)) <= max_chars + 4:
                 merged[-1] = merged[-1] + g
                 continue
@@ -138,7 +139,7 @@ def main() -> None:
         if nxt - spans[gi][1] < 0.6:
             end = nxt
         for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
+            if groups[gi][0]["start"] < a < end:
                 end = a
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
