@@ -33,6 +33,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NAVY_SHADOW = "0 2px 12px rgba(36,51,71,.35)"
 GOLD = "#B8A98A"
+CFG = {"fio": GOLD, "y_conceito": 73.5, "y_impacto": 72.0, "max_w": 900}
+
+
+def fit(size, text, k):
+    """reduz a fonte se a palavra passar da largura segura (k = largura média do caractere em em)."""
+    return min(size, int(CFG["max_w"] / (max(1, len(text)) * k)))
 
 
 def font_face(hf: Path, family: str, slug: str, weight: int) -> str:
@@ -47,8 +53,8 @@ def font_face(hf: Path, family: str, slug: str, weight: int) -> str:
 def conceito(hf, d, W, H):
     i = d["id"]
     dur = round(d["fim"] - d["ini"], 3)
-    y = d.get("y", 73.5) / 100 * H
-    size = d.get("size", 90)
+    y = d.get("y", CFG["y_conceito"]) / 100 * H
+    size = fit(d.get("size", 90), d["texto"], 0.46)
     cor = d.get("cor", "#FFFFFF")
     ff = font_face(hf, "Poppins", "poppins", 300)
     return f"""<!-- B. palavra-conceito — gerado por tools/make_destaques.py -->
@@ -80,8 +86,8 @@ def impacto(hf, d, W, H):
     i = d["id"]
     dur = round(d["fim"] - d["ini"], 3)
     pouso = round(d.get("pouso", d["ini"] + 0.5) - d["ini"], 3)
-    y = d.get("y", 72) / 100 * H
-    size = d.get("size", 105)
+    y = d.get("y", CFG["y_impacto"]) / 100 * H   # centro da PALAVRA grande
+    size = fit(d.get("size", 105), d["texto"], 0.62)
     cor = d.get("cor", "#FFFFFF")
     kcor = d.get("kicker_cor", GOLD)
     ff = (font_face(hf, "Poppins", "poppins", 700) + font_face(hf, "Work Sans", "work-sans", 400))
@@ -90,14 +96,14 @@ def impacto(hf, d, W, H):
 <template>
   <style>
 {ff}    #root {{ position: absolute; inset: 0; background: transparent; }}
-    #{i}-box {{ position: absolute; left: 0; width: {W}px; top: {y - size * 0.75:.0f}px;
+    #{i}-box {{ position: absolute; left: 0; width: {W}px; top: {y - 54 - size * 0.45:.0f}px;
       display: flex; flex-direction: column; align-items: center; }}
     #{i}-k {{ font-family: "Work Sans", sans-serif; font-weight: 400; font-size: 40px; letter-spacing: 0.04em;
       color: {kcor}; text-transform: lowercase; line-height: 1.1; text-shadow: {NAVY_SHADOW}; opacity: 0; }}
     #{i}-w {{ font-family: "Poppins", sans-serif; font-weight: 700; font-size: {size}px; line-height: 0.9;
       color: {cor}; text-transform: lowercase; white-space: nowrap; margin-top: 10px;
       text-shadow: {NAVY_SHADOW}; opacity: 0; transform-origin: 50% 70%; }}
-    #{i}-l {{ width: {W * 0.4:.0f}px; height: 3px; background: {GOLD}; margin-top: 14px;
+    #{i}-l {{ width: {W * 0.4:.0f}px; height: 3px; background: {d.get("fio_cor", CFG["fio"])}; margin-top: 14px;
       transform: scaleX(0); transform-origin: 0 50%; }}
   </style>
   <div id="root" data-composition-id="{i}" data-width="{W}" data-height="{H}">
@@ -125,8 +131,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
+    ap.add_argument("--fio", default=GOLD, help="cor do fio sob a palavra de impacto")
+    ap.add_argument("--y-conceito", type=float, default=73.5, help="centro vertical do B, %% da altura")
+    ap.add_argument("--y-impacto", type=float, default=72.0,
+                    help="centro vertical da palavra do C, %% (Reels: 61 deixa o fio acima de 65%%)")
     ap.add_argument("--z", type=int, default=60, help="z-index inicial (acima do recorte da pessoa, z 50)")
     args = ap.parse_args()
+    CFG.update(fio=args.fio, y_conceito=args.y_conceito, y_impacto=args.y_impacto)
     hf = args.hf_dir.resolve()
     spec = json.loads(args.spec.read_text())
     index = hf / "index.html"

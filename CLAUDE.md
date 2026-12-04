@@ -168,7 +168,9 @@ registrar aqui.
   `assets/pessoa.webm` (remove-background) z 50; textos z 60+; legenda z 100.
 - Close: `tl.set(["#fundo","#pessoa"], {scale: 1.28})` com `transform-origin: 50% 30%`, nos cortes
   (achar os cortes reais com `select='gt(scene\,0.015)',showinfo` no cortado.mp4).
-- Destaques B/C: `python tools/make_destaques.py $H destaques.json` (imprime o `--exclude` da legenda).
+- Destaques B/C: `python tools/make_destaques.py $H destaques.json --fio "#243347" --y-conceito 61.5 --y-impacto 61`
+  (fio NAVY, pedido da cliente; tudo dentro da zona segura do Reels: 14–65% da altura, 6–94% da largura).
+  Legenda em `--y 62`. Close com `transform-origin: 50% 56%` (queixo fixo, o rosto não desce sobre o texto).
   Kicker em Off-White `#F5F2EE` (o dourado some sobre camisa branca); fio sempre Gold `#B8A98A`.
 - Legenda: `make_captions.py $H --font "Open Sauce Sans" --weight 500 --emph-weight 500 --size 40
   --accent "#FFFFFF" --y 78 --width 76 --max-words 3 --max-chars 20 --seco
