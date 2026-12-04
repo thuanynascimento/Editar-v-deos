@@ -98,6 +98,8 @@ def main() -> None:
                     help="faixas 'ini-fim,ini-fim' (timeline do corte) cujas palavras NÃO viram legenda "
                          "(ex.: já aparecem num título grande)")
     ap.add_argument("--lead", type=float, default=0.08, help="legenda aparece X s antes da 1ª palavra")
+    ap.add_argument("--seco", action="store_true",
+                    help="entra e sai seco (sem deslizar nem fade) — estilo editorial")
     args = ap.parse_args()
 
     hf = args.hf_dir.resolve()
@@ -108,7 +110,7 @@ def main() -> None:
     words = [w for w in json.loads((hf / "assets" / "words.json").read_text()) if w["text"].strip()]
     excl = [tuple(float(v) for v in r.split("-")) for r in args.exclude.split(",") if r.strip()]
     if excl:
-        words = [w for w in words if not any(a <= w["start"] < b for a, b in excl)]
+        words = [w for w in words if not any(a - 0.05 <= w["start"] < b for a, b in excl)]
         # uma faixa excluída quebra o grupo: marca pausa artificial
         for i in range(1, len(words)):
             if any(words[i - 1]["start"] < a <= words[i]["start"] for a, _ in excl):
@@ -134,7 +136,7 @@ def main() -> None:
         if nxt - spans[gi][1] < 0.6:
             end = nxt
         for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
+            if spans[gi][0] < a < end:
                 end = a
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
@@ -148,7 +150,10 @@ def main() -> None:
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
         spans_html = []
-        js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {s:.3f});')
+        if args.seco:
+            js.append(f'tl.set("#{gid}-in", {{ opacity: 1 }}, {s:.3f});')
+        else:
+            js.append(f'tl.fromTo("#{gid}-in", {{ opacity: 0, y: 18 }}, {{ opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }}, {s:.3f});')
         for wi, w in enumerate(g):
             cls = "w e" if w["emph"] else "w"
             spans_html.append(f'<span id="{gid}-w{wi}" class="{cls}">{html.escape(w["text"])}</span>')
@@ -156,18 +161,19 @@ def main() -> None:
                 t = max(s, w["start"])
                 js.append(f'tl.fromTo("#{gid}-w{wi}", {{ y: 0, scale: 1 }}, {{ y: -10, scale: 1.04, duration: 0.14, ease: "power2.out", '
                           f'yoyo: true, repeat: 1 }}, {t:.3f});')
-        js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: 0.1, ease: "power2.in" }}, {max(s, e - 0.1):.3f});')
+        if not args.seco:
+            js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: 0.1, ease: "power2.in" }}, {max(s, e - 0.1):.3f});')
         groups_html.append(
             f'    <div id="{gid}" class="clip grp" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0">'
             f'<div id="{gid}-in" class="in">{" ".join(spans_html)}</div></div>')
 
-    # fonte local (assets/fonts/montserrat-<peso>-normal.woff2) garante o peso exato no render
+    # fonte local (assets/fonts/<fonte>-<peso>-normal.woff2) garante o peso exato no render
     font_faces = ""
-    if args.font.lower() == "montserrat":
-        for wgt in sorted({args.weight, args.emph_weight}):
-            if (hf / "assets" / "fonts" / f"montserrat-{wgt}-normal.woff2").exists():
-                font_faces += (f'    @font-face {{ font-family: "Montserrat"; font-weight: {wgt}; '
-                               f'src: url("assets/fonts/montserrat-{wgt}-normal.woff2") format("woff2"); }}\n')
+    slug = args.font.lower().replace(" ", "-")
+    for wgt in sorted({args.weight, args.emph_weight}):
+        if (hf / "assets" / "fonts" / f"{slug}-{wgt}-normal.woff2").exists():
+            font_faces += (f'    @font-face {{ font-family: "{args.font}"; font-weight: {wgt}; '
+                           f'src: url("assets/fonts/{slug}-{wgt}-normal.woff2") format("woff2"); }}\n')
     comp = f"""<!-- Legendas geradas por tools/make_captions.py — edite o texto direto aqui ou rode o script de novo. -->
 <template>
   <style>

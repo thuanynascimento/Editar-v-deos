@@ -8,3 +8,5 @@ numpy
 faster-whisper
 noisereduce
 # música de fundo (opcional, pesado: ~4 GB) — pip install torch transformers accelerate scipy
+opencv-python-headless<5   # zoom_cut.py (Haar cascades saíram no 5.x)
+brotli                     # make_titles_editorial.py mede a largura do texto nas fontes woff2

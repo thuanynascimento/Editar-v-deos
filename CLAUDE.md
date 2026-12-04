@@ -123,6 +123,11 @@ remove-background: se falhar instalando onnxruntime-node, rode
 Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 `colorbalance=rs=-0.045:gs=0.015:bs=0.03:rm=0.015:gm=0.006:bm=-0.015:rh=0.036:gh=0.012:bh=-0.036,eq=saturation=1.05:contrast=1.03`.
 
+Estilo "Editorial de Autoridade" (folha da cliente, títulos brancos finos acima da cabeça, zoom
+alternado por corte, legenda pequena no peito): receita completa em `estilos/editorial-autoridade/README.md`
+(`tools/zoom_cut.py`, `tools/make_titles_editorial.py`, `make_captions.py --seco`). A cliente NÃO quer
+desfoque no fundo.
+
 Verificar e olhar antes de renderizar:
 ```bash
 cd $H && npx hyperframes check && npx hyperframes snapshot --at 2.5,7.5,14.9
@@ -174,4 +179,6 @@ registrar aqui.
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
+| `zoom_cut.py` | 1½ | Zoom alternado por corte (normal/fechado) seguindo o rosto, re-extraído da fonte 4K |
+| `make_titles_editorial.py` | 2 | Títulos "leve"/"destaque" do estilo Editorial de Autoridade |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
