@@ -56,7 +56,7 @@ python tools/blur_fundo.py $P/edit/cortado_zoom.mp4 $P/edit/recorte/pessoa.webm 
 |---|---|
 | Fonte | **Inter Medium (500)** |
 | Tamanho | **40 px** (em 1080 de largura) — pequena, discreta |
-| Cor | Branco `#FFFFFF`, sem contorno, sombra quase invisível (`0 1px 6px rgba(0,0,0,.28)`) |
+| Cor | Branco `#FFFFFF`, sem contorno. Sombra: quase invisível sobre roupa escura (`0 1px 6px rgba(0,0,0,.28)`); **sobre roupa clara** (camisa branca) sombra escura difusa `0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)` |
 | Caixa | minúsculas, como falado (com pontuação) |
 | Posição | Centralizada; **centro a 63,5% da altura** (altura do peito) |
 | Agrupamento | 1–3 palavras, até ~22 caracteres; troca a cada 0,5–1,5 s |
@@ -67,7 +67,7 @@ python tools/blur_fundo.py $P/edit/cortado_zoom.mp4 $P/edit/recorte/pessoa.webm 
 ```bash
 python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 63.5 \
   --width 80 --max-words 3 --max-chars 22 --rise 0 --fade 0.05 --letter-spacing 0 \
-  --shadow "0 1px 6px rgba(0,0,0,.28)" --lead 0.04 --exclude "<faixas que o make_titles_editorial imprime>"
+  --shadow "0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)" --lead 0.04 --exclude "<faixas que o make_titles_editorial imprime>"
 ```
 
 ## 5. Títulos (palavra-chave no alto)
