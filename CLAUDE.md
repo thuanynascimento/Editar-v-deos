@@ -159,7 +159,7 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 ## Cliente Paula Costa — "Elegante e natural"
 
 Folha: Poppins (destaques), Open Sauce Sans 500 40px (legenda, `--anim seco --shadow "0 2px 12px rgba(36,51,71,.35)"`),
-Work Sans (linha pequena), navy #243347, gold só na tela final. Fluxo: remove-background →
+Work Sans (linha pequena, branca e SEM etiqueta — preferência da usuária), fio navy #243347 sem borda, gold só na tela final. Fluxo: remove-background →
 `fundo_desfocado.py --closes ...` → copiar composto.mp4 para hyperframes/assets/video.mp4 →
 `make_destaques.py` (imprime o --exclude das legendas) → `make_captions.py` → render (`--musica-db 22`).
 Fontes: `npm pack @fontsource/{poppins,open-sauce-sans,work-sans}` extraídas em assets/fonts/<slug>/.

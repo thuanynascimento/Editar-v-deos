@@ -72,6 +72,9 @@ def main() -> None:
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
     ap.add_argument("--y", type=float, default=18.0, help="centro vertical do bloco, %% da altura")
+    ap.add_argument("--etiqueta", action="store_true", help="etiqueta off-white atrás da linha pequena")
+    ap.add_argument("--linha-cor", default="#FFFFFF", help="cor da linha pequena (navy só com --etiqueta)")
+    ap.add_argument("--fio-borda", action="store_true", help="brilho off-white em volta do fio azul")
     args = ap.parse_args()
 
     hf = args.hf_dir.resolve()
@@ -133,12 +136,12 @@ def main() -> None:
     .conceito {{ font-family: "Poppins", sans-serif; font-weight: 300; color: #FFFFFF; line-height: 1.0;
       text-align: center; max-width: 800px; letter-spacing: -0.01em; text-shadow: {SHADOW}; opacity: 0; }}
     .linha {{ font-family: "Work Sans", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: 0.04em;
-      color: {NAVY}; background: rgba(245,242,238,.85); border-radius: 6px; padding: 4px 12px;
+      color: {args.linha_cor}; {"background: rgba(245,242,238,.85); border-radius: 6px; padding: 4px 12px;" if args.etiqueta else "text-shadow: " + SHADOW + ";"}
       margin-bottom: 14px; white-space: nowrap; opacity: 0; }}
     .impacto {{ font-family: "Poppins", sans-serif; font-weight: 700; color: #FFFFFF; line-height: 0.9;
       text-align: center; letter-spacing: -0.01em; text-shadow: {SHADOW}; opacity: 0; transform-origin: 50% 70%; }}
     .fio-box {{ width: 40%; height: 3px; margin-top: 14px; }}
-    .fio {{ width: 100%; height: 3px; background: {NAVY}; box-shadow: 0 0 0 1px rgba(245,242,238,.6);
+    .fio {{ width: 100%; height: 3px; background: {NAVY};{" box-shadow: 0 0 0 1px rgba(245,242,238,.6);" if args.fio_borda else ""}
       transform-origin: 0% 50%; transform: scaleX(0); }}
   </style>
   <div id="root" data-composition-id="destaques" data-width="{W}" data-height="{H}" data-layout-allow-overflow>
