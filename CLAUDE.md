@@ -162,6 +162,22 @@ Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e font
 (embutida no HyperFrames). Se a usuária tiver cores/fonte da marca, trocar nos templates e
 registrar aqui.
 
+### Cliente Paula Costa — "Elegante e natural" (folha de estilo em PDF, projeto videos/paula-costa-01)
+- Camadas: `assets/fundo.mp4` = cortado com `gblur=sigma=6` (pré-renderizado no ffmpeg, SEM escala 1.03 —
+  com o recorte por cima a escala desloca a silhueta e cria fantasma) z 10; vinheta navy 8% z 20;
+  `assets/pessoa.webm` (remove-background) z 50; textos z 60+; legenda z 100.
+- Close: `tl.set(["#fundo","#pessoa"], {scale: 1.28})` com `transform-origin: 50% 30%`, nos cortes
+  (achar os cortes reais com `select='gt(scene\,0.015)',showinfo` no cortado.mp4).
+- Destaques B/C: `python tools/make_destaques.py $H destaques.json` (imprime o `--exclude` da legenda).
+  Kicker em Off-White `#F5F2EE` (o dourado some sobre camisa branca); fio sempre Gold `#B8A98A`.
+- Legenda: `make_captions.py $H --font "Open Sauce Sans" --weight 500 --emph-weight 500 --size 40
+  --accent "#FFFFFF" --y 78 --width 76 --max-words 3 --max-chars 20 --seco
+  --shadow "0 2px 12px rgba(36,51,71,.35)" --exclude "<do make_destaques>"`.
+- Fontes: `npm pack @fontsource/{poppins,open-sauce-sans,work-sans}` extraídas em `assets/fonts/<nome>/`.
+- Grade: `eq=contrast=0.96:brightness=0.015:saturation=0.95,colorbalance=rs=0.01:bs=-0.012:rm=0.012:bm=-0.01:rh=0.008:bh=-0.006,curves=all='0/0.03 0.5/0.51 1/0.98'`.
+- Música: piano/violão suave, `--musica-db 22`. auto_edl: usar `--keep-fillers` (ele cortava "um" e "Há" reais).
+- Música (MusicGen): download.pytorch.org é bloqueado; `pip install torch transformers accelerate scipy` do PyPI.
+
 ## Ferramentas (`tools/`)
 
 | Script | Fase | O que faz |
@@ -174,4 +190,5 @@ registrar aqui.
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
+| `make_destaques.py` | 2 | Estilo clean: palavra-conceito (B) e frase de impacto (C) com fio dourado; gera o --exclude da legenda |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
