@@ -162,7 +162,8 @@ Folhas de estilo de referência em `estilos/` (ex.: `estilos/clean-clinica.md` �
 legenda Poppins discreta, palavras-chave grandes, close alternado). Quando a usuária pedir "no
 estilo X", seguir a folha correspondente.
 Cliente **Paula Costa** → `estilos/paula-costa-elegante-natural.md` (navy/gold/bege, Poppins +
-Open Sauce + Work Sans, fundo com desfoque suave via recorte).
+Open Sauce + Work Sans, fundo com desfoque suave via recorte; destaques ACIMA da cabeça, legenda
+na altura do colo — posições medidas no alpha do recorte).
 
 
 Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e fonte Montserrat

@@ -1,236 +1,282 @@
 # Folha de estilo — Paula Costa · Elegante e natural
 
-Baseada em `estilos/clean-clinica.md` (Reel de referência `DgdlA4NzZik`), adaptada à identidade
-visual da cliente Paula Costa: paleta navy, bege e off-white (dourado só na cartela), três fontes da marca e **fundo
-suavemente desfocado**.
+**A ideia em uma frase:** a Paula fala direto com quem assiste, nítida, sobre um fundo levemente
+desfocado. A cor é natural e clara, a legenda é branca e discreta, e só as palavras-chave
+ganham destaque, com pequenos detalhes em azul. Nada de neon, emoji, barra de progresso ou
+efeito chamativo: a elegância vem do que fica de fora.
 
-**Em uma frase:** fala direta para a câmera, pessoa nítida sobre um fundo levemente desfocado,
-cor natural e clara, legenda branca discreta. Só as palavras-chave crescem na tela, em Poppins,
-com pequenos detalhes em azul (Navy). Nada de neon, emoji, barra de progresso ou efeito chamativo.
+*(Baseada no estilo "Clean clínica", `estilos/clean-clinica.md`, adaptada à marca da Paula.)*
+
+A folha tem duas partes:
+
+- **Parte 1 — O guia:** como o vídeo deve ficar, explicado de forma simples.
+- **Parte 2 — Ficha técnica:** as medidas exatas, para quem for montar a edição.
 
 ---
 
-## 0. Identidade da marca
+# Parte 1 — O guia
 
-### Paleta
+## 1. Cores
 
-| Nome | HEX | RGB | Onde usar no vídeo |
-|---|---|---|---|
-| **Navy Alt** | `#243347` | 36 · 51 · 71 | **cor dos detalhes**: linha pequena (kicker) da frase de impacto, fio fino sob a palavra de impacto, ícones. Também é o tom da sombra dos textos. Nunca na legenda |
-| **Gold** | `#B8A98A` | 184 · 169 · 138 | só na cartela final (linha de apoio). **Não usar em detalhes do vídeo** |
-| **Bege** | `#E8E0D4` | 232 · 224 · 212 | caixas/cartões leves, fundo de cartela final se houver |
-| **Off-White** | `#F5F2EE` | 245 · 242 · 238 | etiqueta (fundo) atrás do kicker Navy, a 85% de opacidade; palavra-conceito (B) quando o fundo é claro demais para o branco puro |
-| Branco | `#FFFFFF` | 255 · 255 · 255 | **cor padrão da legenda** |
-
-Proporção na tela: ~90% vídeo/branco, ~10% navy (detalhes e sombra). Nada de blocos
-grandes de cor sobre a pessoa.
-
-### Fontes
-
-| Fonte | Papel | Pacote |
+| Cor | Código | Para que serve |
 |---|---|---|
-| **Poppins** | **títulos**: palavra-conceito (B) e palavra grande de impacto (C) | `@fontsource/poppins` |
-| **Open Sauce Sans** | texto abaixo do título: **legenda corrida (A)** | `@fontsource/open-sauce-sans` |
-| **Work Sans** | texto abaixo do título: **linha de apoio** (kicker pequeno da frase de impacto, nomes, créditos, cartela) | `@fontsource/work-sans` |
+| **Branco** | `#FFFFFF` | a legenda e as palavras em destaque |
+| **Azul (Navy Alt)** | `#243347` | os **detalhes**: a linha pequena acima da palavra de impacto, o fio fino embaixo dela e a sombra suave dos textos |
+| **Off-White** | `#F5F2EE` | a etiqueta clarinha atrás da linha pequena azul (para ela não sumir) |
+| **Bege** | `#E8E0D4` | fundo da tela final, se houver |
+| **Dourado (Gold)** | `#B8A98A` | só na tela final, no texto de apoio abaixo do nome. **Nunca nos detalhes do vídeo** |
 
-```bash
-cd $H/assets/fonts && for f in poppins open-sauce-sans work-sans; do npm pack @fontsource/$f; tar xzf fontsource-$f-*.tgz --one-top-level=$f; done
-```
-(usar os `.woff2` latin dos pesos 300, 400, 500 e 700 via `@font-face`.)
+Na tela, quase tudo é o próprio vídeo e texto branco. O azul aparece só em toques pequenos.
+Nunca colocar blocos grandes de cor por cima da Paula.
+
+## 2. Fontes
+
+| Fonte | Onde entra |
+|---|---|
+| **Poppins** | **títulos**: as palavras em destaque |
+| **Open Sauce** | a **legenda** que acompanha a fala |
+| **Work Sans** | textos de **apoio**: a linha pequena acima da palavra de impacto, o nome e a tela final |
+
+## 3. Os três tipos de texto
+
+1. **Legenda:** acompanha a fala o tempo todo. Pequena, branca, 2 ou 3 palavras por vez, escrita
+   como foi falado e com pontuação.
+2. **Palavra-conceito:** uma palavra importante que aparece sozinha, grande e fina
+   (ex.: *avaliação*, *planejamento*). Surge de um desfoque suave, como se entrasse em foco.
+3. **Frase de impacto:** uma linha pequena em azul e, embaixo, uma palavra grande em negrito com
+   um fio azul (ex.: *quanto custa o* / **procedimento?**). A palavra grande "pousa" exatamente
+   quando a Paula a fala.
+
+**Regra de ouro: um texto de cada vez.** Quando aparece uma palavra em destaque, a legenda sai
+da tela e volta logo depois.
+
+## 4. Onde cada texto fica na tela
+
+Os textos se organizam **em volta da Paula**, nunca em cima do rosto:
+
+- **Palavras em destaque → acima da cabeça.** Ficam no espaço livre entre o topo da tela e o
+  alto da cabeça, centralizadas nesse espaço e com um respiro, sem encostar no cabelo.
+
+- **Legenda → na altura do colo.** Fica abaixo do queixo, com uma boa distância dele (não
+  colada no rosto), mais ou menos entre o pescoço e o meio do peito.
+
+- **Nunca nas bordas.** O Instagram cobre o topo da tela (nome do Reels e áudio), a parte de
+  baixo (nome e descrição) e a lateral direita (curtir, comentar, compartilhar). Todo texto
+  fica dentro da **área segura**, entre essas faixas.
+
+**Quando não há espaço acima da cabeça** (por exemplo, no close, em que a cabeça fica perto do
+topo), a palavra em destaque desce para a altura do colo e ocupa o lugar da legenda, que nesse
+momento está escondida.
+
+## 5. Tamanho das palavras em destaque
+
+A palavra precisa caber **inteira dentro da área segura**, com folga dos dois lados. Por isso
+palavras longas ficam um pouco menores:
+
+| Tamanho da palavra | Frase de impacto (negrito) | Palavra-conceito (fina) |
+|---|---|---|
+| curta ou média, até 12 letras (*avaliação*, *planejamento*) | tamanho cheio | tamanho cheio |
+| longa, 13 a 14 letras (*procedimento?*, *preenchimento*) | um pouco menor | tamanho cheio |
+| muito longa, 15 a 16 letras (*rejuvenescimento*) | menor | um pouco menor |
+| expressão com 17 letras ou mais (*resultado natural*) | quebrar em duas linhas | quebrar em duas linhas |
+
+A palavra também precisa caber **na altura** do espaço acima da cabeça. Se não couber, ela
+desce para o colo, como explicado acima.
+
+## 6. Fundo com desfoque suave
+
+A Paula fica totalmente nítida e o fundo recebe um **desfoque leve**, como uma câmera com o fundo
+um pouco fora de foco. Ainda dá para reconhecer o ambiente, mas ele não disputa a atenção. Não é
+o desfoque forte do "modo retrato". A borda entre a Paula e o fundo precisa ser suave: sem
+contorno, sem halo e sem "recorte" visível no cabelo.
+
+## 7. Cor do vídeo
+
+Natural e clara: pele com o tom real (sem puxar para o laranja), brancos limpos e levemente
+quentes, contraste suave e nada de preto muito forte.
+
+## 8. Ritmo e cortes
+
+- Vídeo de **40 a 50 segundos**.
+- Cortes secos, sem transição. Silêncios e hesitações saem, mas a fala continua natural, com
+  respiro.
+
+- A câmera alterna entre o **plano normal** (Paula da cintura para cima, com as mãos) e um
+  **close** no rosto a cada 8 a 12 segundos, sempre num corte. O close entra nas frases mais
+  importantes, de virada.
+
+- No meio do vídeo, cerca de **4 segundos de cenas de atendimento** ilustrando o que ela fala.
+  A legenda continua por cima.
+
+- Começa já falando, sem vinheta. A primeira palavra em destaque aparece por volta dos 2 segundos.
+- Termina com o convite falado. Tela final opcional de 1,5 s: fundo bege, "Paula Costa" em azul e
+  a linha de apoio em dourado.
+
+- Ritmo dos destaques: um a cada 3 a 5 segundos no começo, depois um a cada 6 a 8 segundos
+  (cerca de 10 no vídeo todo).
+
+## 9. Áudio
+
+- Voz limpa e próxima, sem eco.
+- Música instrumental leve (piano ou violão suave, sem batida forte) do começo ao fim, bem
+  baixinha: dá para ouvir só nas pausas.
+
+- Sem efeitos sonoros.
+
+## 10. Na hora de gravar
+
+- **Deixe espaço acima da cabeça.** O alto da cabeça deve ficar mais ou menos a **um quarto da
+  altura da tela** (não colado no topo). É nesse espaço que entram as palavras em destaque.
+
+- Fundo claro e neutro (bege, off-white, madeira clara). Pode ter objetos, porque o desfoque
+  suaviza. Fique a pelo menos **1 metro da parede**: o desfoque fica mais natural.
+
+- Roupa em tom neutro (bege, off-white, azul-marinho). Evite verde e estampas miúdas, que
+  atrapalham separar a Paula do fundo.
+
+- Câmera na altura dos olhos, sentada, com as mãos apoiadas. Gesticular faz parte do estilo.
+- Luz de frente e difusa, com o cabelo bem iluminado nas bordas.
+
+- Grave também 3 ou 4 cenas de atendimento de uns 5 segundos cada, sem falar.
+
+## 11. Estrutura do roteiro
+
+1. **Gancho com uma objeção** (0–4 s): a dúvida que a cliente tem.
+2. **Validação** (4–8 s): "e faz todo sentido!"
+3. **Comparação** (10–20 s): uma analogia do dia a dia, com as cenas de atendimento.
+4. **Aplicação** (20–36 s): como isso vale para os procedimentos.
+5. **Benefício** (36–42 s): o que a cliente ganha na avaliação.
+6. **Convite** (42–48 s): chamar para conversar e agendar.
+
+## 12. Antes de entregar, confira
+
+- [ ] Nenhum texto em cima do rosto, tanto no plano normal quanto no close.
+- [ ] Palavras em destaque **acima da cabeça**, sem encostar no cabelo (ou no colo, quando não
+  há espaço).
+
+- [ ] Legenda na altura do colo, com distância do queixo.
+- [ ] Nunca legenda e palavra em destaque ao mesmo tempo.
+
+- [ ] Todos os textos dentro da área segura, sem nada embaixo dos botões do Instagram.
+- [ ] Fontes certas: legenda em Open Sauce, destaques em Poppins, linha pequena em Work Sans.
+
+- [ ] Detalhes em azul; dourado só na tela final.
+- [ ] Fundo suavemente desfocado e Paula nítida, sem recorte visível no cabelo.
+
+- [ ] Pele natural, brancos limpos.
+- [ ] Música aparecendo só nas pausas.
 
 ---
 
-## 1. Visual — fundo com desfoque suave
+# Parte 2 — Ficha técnica
 
-A pessoa fica 100% nítida e o fundo recebe um **desfoque leve, como uma lente aberta (f/2.8)**.
-O ambiente ainda dá para reconhecer, mas deixa de disputar a atenção. Não é desfoque forte de
-"modo retrato".
+Medidas para vídeo vertical **1080 × 1920**. Porcentagens de altura são medidas a partir do topo.
 
-| Item | Valor |
+## A. Área segura (Reels)
+
+| Limite | Valor |
 |---|---|
-| Desfoque do fundo | gaussiano **6 px** (em 1080×1920); 4 px se o fundo já for liso, no máximo 8 px |
-| Borda da pessoa | máscara com 2–3 px de suavização (sem contorno duro nem halo) |
-| Escala do fundo | 1.03 (esconde a borda escura que o blur cria nas laterais) |
-| Leve vinheta | opcional: 8% de escurecimento nos cantos, no tom Navy |
+| Vertical | de **14% a 65%** da altura (y 270 → 1250 px) |
+| Horizontal | largura útil de **800 px** centralizada (x 140 → 940 px) |
+| Verificação | `npx hyperframes check --safe-zone reels` sem avisos |
 
-Como fazer no pipeline (fase 2, depois do corte):
+## B. Posição relativa à pessoa
+
+Medir em cada trecho o **alto da cabeça** e o **queixo** no alpha do recorte (`recorte/pessoa.webm`),
+amostrando 1 quadro por segundo e usando o valor mais desfavorável do trecho (cabeça mais alta,
+queixo mais baixo).
+
+| Texto | Regra de posição |
+|---|---|
+| **Destaques (B e C)** | centro vertical no meio do espaço entre **14%** e **(alto da cabeça − 3%)**. Altura do bloco: B ≈ 5% (uma linha), C ≈ 10% (linha pequena + palavra + fio) |
+| **Plano B dos destaques** | se o espaço acima da cabeça for menor que a altura do bloco, centralizar no lugar da legenda (regra abaixo) |
+| **Legenda (A)** | centro vertical em **queixo + 12%** (colo), limitado a **no máximo 62%** para não sair da área segura, e nunca a menos de 6% do queixo |
+
+Referência no plano normal com a cabeça a ~25%: queixo ≈ 41%, legenda ≈ 53%, destaques ≈ 17–19%.
+
+## C. Tipografia
+
+Sombra de todos os textos: `text-shadow: 0 2px 12px rgba(36,51,71,.35)` (azul suave, sem contorno).
+
+| Texto | Fonte · peso | Tamanho | Cor | Caixa |
+|---|---|---|---|---|
+| **A. Legenda** | Open Sauce Sans 500 | 40 px | `#FFFFFF` | como falado; 2–3 palavras, até ~20 caracteres |
+| **B. Palavra-conceito** | Poppins 300 | até 90 px (tabela D) | `#FFFFFF` (ou `#F5F2EE` em fundo muito claro) | minúscula |
+| **C. Linha pequena** | Work Sans 500, letter-spacing 0.04em | 36 px, até 32 letras | `#243347` sobre etiqueta `#F5F2EE` a 85% (cantos 6 px, respiro 4 × 12 px) | minúscula |
+| **C. Palavra de impacto** | Poppins 700, entrelinha 0.9 | até 100 px (tabela D) | `#FFFFFF` + fio `#243347` de 3 px × 40% da largura, 14 px abaixo, com brilho `0 0 0 1px rgba(245,242,238,.6)` | minúscula |
+
+## D. Tamanho máximo pela largura (800 px)
+
+Medido nas fontes da marca: Poppins 700 ≈ 0,62 × tamanho por caractere; Poppins 300 ≈ 0,60.
+
+| Caracteres | C. impacto (Poppins 700) | B. conceito (Poppins 300) |
+|---|---|---|
+| até 12 | 100 px | 90 px |
+| 13–14 | 88 px | 90 px |
+| 15–16 | 78 px | 80 px |
+| 17 ou mais | 2 linhas (até 14 cada), 88 px | 2 linhas, 80 px |
+
+Mínimo de 70 px. Na composição: `max-width: 800px` com ajuste automático (o valor da tabela é o
+teto).
+
+## E. Animação
+
+- **A:** corte seco (no máximo 80 ms de fade).
+- **B:** opacidade 0→1, desfoque 12→0 px, subida de 10 px, 0,35 s `power2.out`. Fica enquanto a
+  palavra é dita + 0,4 s; sai com fade de 0,2 s.
+
+- **C:** a linha pequena entra com fade de 0,25 s; a palavra entra na sílaba tônica (escala
+  0.9→1.0 + opacidade, 0,3 s `power3.out`); o fio se desenha da esquerda para a direita em 0,4 s.
+  Duração total de 1,2 a 1,6 s.
+
+- A legenda some durante B e C: `make_captions.py --exclude "ini-fim,..."`.
+
+## F. Fundo desfocado
+
 ```bash
 node_modules/.bin/hyperframes remove-background $P/edit/cortado.mp4 -o $P/edit/recorte/pessoa.webm --quality best
 ```
-No `index.html` do HyperFrames, empilhar as camadas:
-1. **z 10** `cortado.mp4` com `filter: blur(6px); transform: scale(1.03)` → fundo desfocado
-2. **z 50** `recorte/pessoa.webm` (alpha) por cima, nítido, mesmo tamanho e posição
-3. **z 60+** textos (legenda, conceito, impacto)
+Camadas no `index.html`:
 
-Os dois vídeos usam a mesma timeline e não podem ter drift (conferir a sincronia num gesto rápido
-de mão). No close (punch-in), aplicar a mesma escala às duas camadas. No b-roll, não usar
-recorte: aplicar só um blur de 3 px no clipe inteiro, ou nenhum.
+1. **z 10:** `cortado.mp4` com `filter: blur(6px); transform: scale(1.03)` (4 px se o fundo for liso; no máximo 8 px)
+2. **z 50:** `recorte/pessoa.webm` nítido, com a mesma posição e escala
+3. **z 60+:** textos
 
----
+Borda do recorte com 2–3 px de suavização. Vinheta opcional de 8% em azul. No close, escalar as
+duas camadas juntas. No b-roll, sem recorte (blur de 0–3 px no clipe inteiro). Conferir a
+sincronia das camadas num gesto rápido.
 
-## 2. Ritmo e cortes
+## G. Cortes e close
 
-| Item | Valor |
-|---|---|
-| Duração | 40–50 s (≈ 130 palavras) |
-| Cortes | jump cuts secos, sem transição; silêncios zerados com respiração natural (`--max-gap 0.45`) |
-| Enquadramento | alterna **plano médio** (cabeça a ~10% do topo, mãos aparecendo) e **close** (punch-in ~125–130%) |
-| Troca de plano | a cada 8–12 s, sempre num corte (nunca zoom animado) |
-| Onde entra o close | frases de virada/argumento; volta ao plano médio na frase seguinte |
-| B-roll | 1 bloco de ~4 s no meio (2 tomadas de ~2 s) ilustrando a fala literal; a legenda continua por cima |
-| Abertura | começa já falando, sem vinheta. A primeira palavra-chave aparece em ≈ 2 s |
-| Final | CTA falado. Opcional: cartela de 1,5 s em Bege `#E8E0D4` com o nome "Paula Costa" em Poppins 600 Navy e a linha de apoio em Work Sans Gold (único lugar com dourado) |
+- `auto_edl.py --max-gap 0.45`; render com `--fps` inteiro.
+- Close: escala 1.28 do fundo e do recorte juntos (origem ~50% 30%), com corte seco.
 
-Punch-in: no `index.html`, escalar **fundo e recorte juntos** para 1.28 (origem no rosto, ~50% 30%)
-nos intervalos de close, com corte seco.
-
-## 3. Cor (grade) — natural
-
-Mais neutra que a referência: pele natural (sem puxar para o laranja), brancos limpos e
-levemente quentes, contraste suave, pretos um pouco levantados. Conversa com a paleta
-bege/off-white e não briga com o navy.
+## H. Cor (campo `grade` do `edl.json`)
 
 ```
 eq=contrast=0.96:brightness=0.015:saturation=0.95,
 colorbalance=rs=0.01:bs=-0.012:rm=0.012:bm=-0.01:rh=0.008:bh=-0.006,
 curves=all='0/0.03 0.5/0.51 1/0.98'
 ```
-(campo `grade` do `edl.json`). Se o bruto vier frio/azulado, corrigir o balanço de branco antes.
+Se o bruto vier frio/azulado, corrigir o balanço de branco antes.
 
-## 4. Tipografia — três níveis de texto
+## I. Áudio
 
-Todos os textos sem contorno, com sombra suave **no tom Navy**:
-`text-shadow: 0 2px 12px rgba(36,51,71,.35)`.
-
-| Nível | Uso | Fonte · peso | Tamanho (1080 px) | Cor | Caixa | Posição (centro vertical) |
-|---|---|---|---|---|---|---|
-| **A. Legenda** | fala corrida, o tempo todo | **Open Sauce Sans** 500 | 40 px | **Branco** `#FFFFFF` | como falado, com pontuação | y = 62% |
-| **B. Palavra-conceito** | 1 palavra-chave isolada ("avaliação", "planejamento") | **Poppins** 300 (Light) | **até 90 px**, conforme a tabela de margem abaixo | Branco (ou Off-White `#F5F2EE` em fundo claro) | minúscula | y = 55% |
-| **C. Frase de impacto** | linha pequena + palavra enorme ("quanto custa o / **procedimento?**") | linha de cima **Work Sans** 500, 36 px, letter-spacing 0.04em · palavra **Poppins** 700, **até 100 px**, conforme a tabela de margem abaixo | linha de cima **Navy** `#243347` sobre etiqueta Off-White 85% (cantos 6 px, respiro 4 × 12 px); palavra Branca + fio **Navy** de 3 px × 40% da largura, 14 px abaixo | minúscula, entrelinha 0.9 | y = 55% (bloco entre 49% e 61%) |
-
-Regras:
-
-- Quando B ou C aparece, a **legenda A some** (nunca dois textos juntos).
-
-- Legenda A: grupos de 2–3 palavras (máx. ~20 caracteres), troca a cada grupo, sem karaokê.
-
-- Texto sempre na metade de baixo, **nunca sobre o rosto**.
-
-- Detalhes (kicker e fio) sempre em **Navy**, nunca em dourado. O kicker vai sobre a etiqueta
-  Off-White para não sumir em áreas escuras; o fio Navy leva um brilho claro de 1 px
-  (`box-shadow: 0 0 0 1px rgba(245,242,238,.6)`).
-
-- Frequência: um B ou C a cada 3–5 s nos primeiros 15 s; depois a cada 6–8 s. ~10 no total.
-
-### Margem de segurança (Reels) e tamanho das palavras em destaque
-
-A interface do Instagram cobre o topo (perfil, áudio), a base (nome, descrição) e a lateral direita
-(curtir, comentar, compartilhar). Todo texto fica dentro da **área segura**:
-
-| Limite | Valor (1080×1920) |
-|---|---|
-| Vertical | entre **14% e 65%** da altura (y 270 px → 1250 px). Nada abaixo de 65% |
-| Horizontal | largura útil de **800 px** centralizada (x 140 → 940 px), o que deixa livre a coluna de botões |
-| Faixa dos textos | legenda A centrada em 62%; destaques B/C centrados em 55% (A e B/C nunca aparecem juntos) |
-
-**Tamanho da palavra em destaque** = o maior tamanho em que a palavra inteira cabe em 800 px,
-sem passar do teto do nível. Medido nas fontes da marca: Poppins Bold ≈ 0,62 × tamanho por letra e
-Poppins Light ≈ 0,60 × tamanho por letra (contando espaço e pontuação).
-
-| Letras na palavra/expressão | **C. impacto** (Poppins 700) | **B. conceito** (Poppins 300) | Exemplos |
-|---|---|---|---|
-| até 12 | 100 px | 90 px | avaliação, diferentes, o espaço, planejamento |
-| 13–14 | 88 px | 90 px | procedimento?, preenchimento, bioestimulador |
-| 15–16 | 78 px | 80 px | rejuvenescimento |
-| 17 ou mais | **quebrar em 2 linhas** (cada uma com até 14 letras), 88 px | 2 linhas, 80 px | resultado / natural |
-
-- Nunca abaixo de 70 px: se não couber, encurte a expressão ou quebre a linha.
-
-- A linha pequena (kicker) tem no máximo 32 letras em 36 px; se for maior, divida em 2 linhas.
-
-- No close, o queixo desce: o bloco B/C não pode encostar no rosto. Se o queixo passar de 50% da
-  altura, use só a legenda A naquele trecho.
-
-- Na composição, usar `max-width: 800px` e ajuste automático de tamanho (o valor da tabela é o
-  teto; o código reduz até caber).
-
-### Animação dos textos
-
-- **A (legenda):** corte seco (no máximo 80 ms de fade).
-
-- **B (conceito):** *blur-in*: opacidade 0→1, desfoque 12 px→0, subida de 10 px, 0,35 s
-  `power2.out`. Fica enquanto a palavra é dita (+0,4 s). Sai com fade de 0,2 s.
-
-- **C (impacto):** o kicker Work Sans aparece primeiro (fade 0,25 s); a palavra Poppins "pousa" na
-  sílaba tônica (escala 0.9→1.0 + opacidade, 0,3 s `power3.out`, mais suave que a referência);
-  o fio Navy se desenha da esquerda para a direita em 0,4 s logo depois. Dura ~1,2–1,6 s.
-
-### Comandos
-```bash
-python tools/make_captions.py $H --font "Open Sauce Sans" --weight 500 --size 40 --color "#FFFFFF" \
-    --y 62 --width 76 --max-words 3 --max-chars 20 --exclude "2.0-3.4,6.1-7.0"   # faixas de B/C
-```
-
-- `--exclude` recebe as faixas de tempo (timeline do corte) dos textos B/C.
-
-- As fontes precisam estar em `assets/fonts/` com `@font-face` (senão caem no fallback).
-
-- B e C: compositions sob medida (`add_overlay.py ... --custom`). Templates a criar:
-  `templates/hyperframes/conceito.html` e `impacto.html` com as variáveis de cor e fonte acima.
-
-## 5. Áudio
-
-| Item | Valor |
-|---|---|
-| Voz | limpa, próxima, sem eco; −14 LUFS no final |
-| Música | contínua, instrumental leve (piano/acústico suave, sem batida forte), ~22 dB abaixo da voz (`--musica-db 22`), com ducking |
-| Efeitos sonoros | nenhum |
-
+Voz a −14 LUFS; música ~22 dB abaixo da voz, com ducking (`--musica-db 22`); sem efeitos.
 ```bash
 python tools/gerar_musica.py $P/edit --duracao 50 --opcao natural "soft warm piano and light acoustic guitar, elegant, calm, airy, no drums, no vocals"
 ```
 
-## 6. Cena e gravação (para quem grava)
+## J. Fontes no projeto
 
-- Fundo com tons claros e neutros (bege, off-white, madeira clara, toque de dourado); pode ter
-  objetos, já que o desfoque suaviza. Deixar pelo menos 1 m entre a pessoa e a parede ajuda o
-  recorte e deixa o desfoque mais natural.
-
-- Roupa em tom neutro (bege, off-white, navy) que conversa com a paleta; evitar estampas finas
-  e verde (atrapalham o recorte).
-
-- Câmera na altura dos olhos, a pessoa sentada com as mãos apoiadas. Cabeça perto do topo do
-  quadro, deixando a metade de baixo para o texto.
-
-- Luz frontal difusa; cabelo bem iluminado nas bordas (melhora o recorte).
-
-- Gravar também 3–4 tomadas de b-roll do atendimento (5 s cada), sem falar.
-
-## 7. Roteiro (estrutura base)
-
-1. **Gancho com objeção** (0–4 s)
-2. **Validação** (4–8 s): "e faz todo sentido!"
-3. **Analogia** (10–20 s) (+ b-roll)
-4. **Aplicação** (20–36 s)
-5. **Mecanismo/benefício** (36–42 s)
-6. **CTA suave** (42–48 s): convite para conversar/agendar
-
-## 8. Checklist antes de entregar
-
-- [ ] Fundo desfocado de forma suave; pessoa nítida, sem halo nem "recorte" visível no cabelo.
-
-- [ ] Recorte e fundo sincronizados (sem atraso nos gestos).
-
-- [ ] Nenhum texto em cima do rosto (snapshot no plano médio **e** no close).
-
-- [ ] Nunca legenda + palavra grande ao mesmo tempo.
-
-- [ ] Legenda em Open Sauce branca, títulos em Poppins, kicker em Work Sans (conferir que não caiu no fallback).
-
-- [ ] Detalhes em Navy (sem dourado no vídeo); nenhum bloco grande de cor sobre a pessoa.
-
-- [ ] Todos os textos dentro da margem de segurança (`npx hyperframes check --safe-zone reels` sem avisos); nenhuma palavra em destaque passa de 800 px de largura.
-
-- [ ] Pele natural, brancos limpos, sem preto puro.
-
-- [ ] Música audível só nas pausas.
+```bash
+cd $H/assets/fonts && for f in poppins open-sauce-sans work-sans; do npm pack @fontsource/$f; tar xzf fontsource-$f-*.tgz --one-top-level=$f; done
+```
+Usar os `.woff2` latin dos pesos 300, 400, 500 e 700 via `@font-face` e conferir que nada caiu no
+fallback. Legenda:
+```bash
+python tools/make_captions.py $H --font "Open Sauce Sans" --weight 500 --size 40 --color "#FFFFFF" \
+    --y <queixo+12, máx. 62> --width 74 --max-words 3 --max-chars 20 --exclude "<faixas de B/C>"
+```
+Destaques B e C: composições sob medida (`add_overlay.py ... --custom`). Ainda falta criar os
+templates `templates/hyperframes/conceito.html` e `impacto.html` com os valores acima.
