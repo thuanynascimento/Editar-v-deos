@@ -162,6 +162,14 @@ Templates em `templates/hyperframes/` usam `--accent` (amarelo `#FFD43B`) e font
 (embutida no HyperFrames). Se a usuária tiver cores/fonte da marca, trocar nos templates e
 registrar aqui.
 
+### Cliente Paula Costa — "Elegante e natural"
+Folha de estilo (PDF enviado pela usuária): navy `#243347`, dourado `#B8A98A` (só detalhes), bege `#E8E0D4`,
+off-white `#F5F2EE`, legenda branca. Poppins (títulos), Open Sauce Sans (legenda), Work Sans (kicker).
+Fundo desfocado 6 px + recorte da pessoa nítido por cima (`#cam` no index.html, punch-in 1.28 em corte seco),
+grade natural no `edl.json`. Palavras-chave B/C: `python tools/make_textos_marca.py $H textos.json`
+(fontes em `assets/fonts/poppins-300|700.woff2`, `work-sans-400.woff2`; sem nome de fonte real no fallback,
+senão o check acusa `font_family_without_font_face`). y 74–75 % para cair na mesa, não na camisa branca.
+
 ## Ferramentas (`tools/`)
 
 | Script | Fase | O que faz |
@@ -173,5 +181,6 @@ registrar aqui.
 | `make_captions.py` | 2 | Legendas palavra a palavra com ênfase, posição e quebras ajustáveis |
 | `denoise.py` | 1½ | Redução de ruído de fundo (RNNoise + perfil) → audio_limpo.wav |
 | `gerar_musica.py` | 2 | Música de fundo instrumental gerada localmente (MusicGen) |
+| `make_textos_marca.py` | 2 | Palavras-chave da folha "Elegante e natural" (conceito B / impacto C) |
 | `make_titles.py` | 2 | Títulos de palavra-chave neon (atrás da pessoa) + manuscrito + encerramento |
 | `render_final.py` | 2 | check → render (chrome-headless-shell) → áudio do video-use → final.mp4 |
