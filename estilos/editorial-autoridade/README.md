@@ -13,7 +13,7 @@ P=videos/<projeto>; E=$P/edit; H=$E/hyperframes
 # estender o último range 1,5–4 s depois da última palavra (pessoa em silêncio, sem texto)
 # cor natural, levemente fria nos realces → campo "grade" do edl.json:
 #   colorbalance=rs=-0.01:bs=0.01:rh=-0.04:gh=-0.005:bh=0.035,eq=saturation=0.96
-python tools/zoom_cut.py $E                        # alterna 1,18× (cabeça 32%) e 1,40× (cabeça 29%) por corte
+python tools/zoom_cut.py $E [--rotacao 1.5]        # alterna 1,18× (cabeça 32%) e 1,40× (cabeça 29%) por corte
 python tools/prepare_hyperframes.py $E             # (ou, se o projeto HF já existe, só re-encodar assets/video.mp4)
 python tools/make_titles_editorial.py $H $H/titulos.json   # imprime o --exclude para as legendas
 python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 63.5 \
@@ -33,6 +33,8 @@ python tools/render_final.py $E
 | Paleta | só #FFFFFF (texto) e #233045 (sublinhado); sombra preta 28–55 % |
 | Cortes | pausas > 0,45 s saem; fica a última tentativa; só corte seco, sem transição |
 | Formato | 1080×1920 · 24 fps · voz −14 LUFS · sem música (só se pedido) · 45–60 s |
+
+Câmera torta: medir o ângulo pelas verticais do cenário (HoughLinesP) e passar `--rotacao` (+ = horário).
 
 Não fazer: caixa alta, negrito na legenda, palavras coloridas, título e legenda juntos, título
 sobre o rosto, emojis/ícones/setas, transições (zoom animado, deslize, flash), música alta,

@@ -14,6 +14,11 @@ Uso:
     python tools/zoom_cut.py videos/proj/edit
     python tools/zoom_cut.py videos/proj/edit --normal 1.18 --fechado 1.40 --head 32,29
     python tools/zoom_cut.py videos/proj/edit --comecar fechado
+    python tools/zoom_cut.py videos/proj/edit --rotacao 1.5       # endireita câmera torta (graus, + = horário)
+
+Rotação (--rotacao, ou campo "rotacao" do edl.json): gira a fonte e corta as bordas pretas; o
+zoom de cada plano é compensado para o enquadramento final continuar 1,18×/1,40× da fonte.
+Medir o ângulo pelas linhas verticais do cenário (caixilhos, portas, quinas) com HoughLinesP.
 """
 
 from __future__ import annotations
@@ -33,9 +38,24 @@ def frames_of(p: Path) -> int:
     return int(r.stdout.strip())
 
 
+PRE = ""  # filtro de rotação aplicado antes de tudo (definido em main)
+
+
+def rotate_filter(deg: float, w: int, h: int) -> tuple[str, float]:
+    """Gira deg graus (horário) e corta o maior retângulo de mesma proporção sem cantos pretos.
+    Devolve (filtro, fator de zoom já aplicado)."""
+    import math
+    if abs(deg) < 1e-3:
+        return "", 1.0
+    t = math.radians(abs(deg))
+    k = math.cos(t) + max(w / h, h / w) * math.sin(t)
+    return (f"rotate={deg}*PI/180:ow=iw:oh=ih:c=black:bilinear=1,"
+            f"crop=trunc(iw/{k:.6f}/2)*2:trunc(ih/{k:.6f}/2)*2"), k
+
+
 def grab(src: str, t: float, out: Path) -> None:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1",
-                    "-vf", "scale=720:-2", str(out)], check=True)
+                    "-vf", (PRE + "," if PRE else "") + "scale=720:-2", str(out)], check=True)
 
 
 def detect_head(src: str, start: float, end: float, tmp: Path) -> tuple[float, float] | None:
@@ -68,6 +88,8 @@ def main() -> None:
     ap.add_argument("--head", default="32,29", help="topo da cabeça em %% da altura: normal,fechado")
     ap.add_argument("--comecar", choices=["normal", "fechado"], default="normal")
     ap.add_argument("--crf", default="16")
+    ap.add_argument("--rotacao", type=float, default=None,
+                    help="graus para endireitar (+ = horário); padrão: campo 'rotacao' do edl.json ou 0")
     args = ap.parse_args()
 
     edit = args.edit_dir.resolve()
@@ -85,6 +107,22 @@ def main() -> None:
                               "stream=r_frame_rate", "-of", "csv=p=0", str(base)],
                              capture_output=True, text=True).stdout.strip()
     head_n, head_f = (float(v) / 100 for v in args.head.split(","))
+    deg = args.rotacao if args.rotacao is not None else float(edl.get("rotacao", 0))
+    if args.rotacao is not None:
+        edl["rotacao"] = deg
+        (edit / "edl.json").write_text(json.dumps(edl, indent=2, ensure_ascii=False))
+    src0 = next(iter(edl["sources"].values()))
+    dims = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                           "stream=width,height:stream_side_data=rotation", "-of", "json", src0],
+                          capture_output=True, text=True).stdout
+    st = json.loads(dims)["streams"][0]
+    sw, sh = st["width"], st["height"]
+    if any(abs(int(sd.get("rotation", 0))) % 180 == 90 for sd in st.get("side_data_list", [])):
+        sw, sh = sh, sw
+    global PRE
+    PRE, k_rot = rotate_filter(deg, sw, sh)
+    if PRE:
+        print(f"  rotação {deg:+.2f}° (corte de bordas {k_rot:.3f}×, compensado no zoom)")
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -97,11 +135,11 @@ def main() -> None:
             det = detect_head(src, r["start"], r["end"], tmp) or last
             last = det
             cx, top = det
-            cw = 1 / z
+            cw = k_rot / z  # largura da janela relativa ao quadro já endireitado
             x0 = min(max(cx - cw / 2, 0), 1 - cw)
-            y0 = min(max(top - head / z, 0), 1 - cw)
+            y0 = min(max(top - head * cw, 0), 1 - cw)
             n = frames_of(seg)
-            vf = (f"crop=trunc(iw*{cw:.5f}/2)*2:trunc(ih*{cw:.5f}/2)*2:iw*{x0:.5f}:ih*{y0:.5f},"
+            vf = ((PRE + ",") if PRE else "") + (f"crop=trunc(iw*{cw:.5f}/2)*2:trunc(ih*{cw:.5f}/2)*2:iw*{x0:.5f}:ih*{y0:.5f},"
                   f"scale=1080:1920:flags=lanczos,setsar=1" + (f",{grade}" if grade else ""))
             out = tmp / f"z{i:02d}.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{r['start']:.3f}", "-i", src,
@@ -110,7 +148,7 @@ def main() -> None:
                             str(out)], check=True)
             parts.append(out)
             print(f"  seg {i:02d} {'fechado' if fechado else 'normal '} {z:.2f}×  rosto x={cx:.2f} "
-                  f"topo={top:.2f} → cabeça em {(top - y0) * z * 100:.0f}%  ({n} quadros)")
+                  f"topo={top:.2f} → cabeça em {(top - y0) / cw * 100:.0f}%  ({n} quadros)")
         lst = tmp / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in parts))
         vid = tmp / "v.mp4"
