@@ -125,9 +125,9 @@ Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 
 Estilo "autoridade minimalista" (referência em videos/reels-02/referencia; projeto reels-02):
 ```bash
-python tools/blur_fundo.py $P/edit --sigma 14 --nitido-abaixo 1560     # depois do remove-background
+python tools/blur_fundo.py $P/edit --sigma 7 --nitido-abaixo 1560      # depois do remove-background
 python tools/make_toptitles.py $H $H/topo.json      # títulos no topo; imprime o --exclude das legendas
-python tools/make_captions.py $H --font Poppins --weight 500 --emph-weight 500 --size 38 --y 63.5 \
+python tools/make_captions.py $H --font Poppins --weight 500 --emph-weight 500 --size 38 --y 70 \
     --max-words 3 --max-chars 20 --rise 0 --fade 0.08 --tracking 0 --lead 0.04 --exclude <saída acima>
 ```
 Zoom 1,0↔1,22 alternando nos pontos de corte (`tlm.set("#base", {scale})` no index.html), sem música,
