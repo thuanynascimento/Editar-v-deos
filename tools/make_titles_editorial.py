@@ -53,7 +53,11 @@ FONTS = """
 """
 
 LINE_COLOR = "#233045"
+# posições/tamanhos padrão (mudam com --y-leve/--y-destaque/--size-leve/--size-destaque)
 SHADOW = "0 2px 14px rgba(0,0,0,.28), 0 1px 2px rgba(0,0,0,.18)"
+# roupa clara (camisa branca) atrás do texto: sombra escura difusa, senão o branco some
+SHADOW_CLARO = "0 0 14px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.55)"
+CFG = {"shadow": SHADOW, "y_leve": 22.1, "y_destaque": 17.9, "size_leve": 88, "size_destaque": 103}
 
 
 def ensure_fonts(hf: Path) -> None:
@@ -82,13 +86,13 @@ def fit(text: str, base: int, per_char: float, max_w: int) -> int:
 def leve(sp, W, H):
     tid, s, e = sp["id"], sp["start"], sp["end"]
     text = sp["text"]
-    size = sp.get("size") or fit(text, 88, 0.50, int(W * 0.88))
-    cy = H * sp.get("y", 22.1) / 100
+    size = sp.get("size") or fit(text, CFG["size_leve"], 0.50, int(W * 0.88))
+    cy = H * sp.get("y", CFG["y_leve"]) / 100
     top = int(cy - size * 0.62)
     css = f"""
     #{tid}-t {{ position: absolute; left: 0; top: {top}px; width: {W}px; text-align: center; white-space: nowrap;
       font-family: "Poppins", sans-serif; font-weight: 300; font-size: {size}px; line-height: 1.2;
-      color: #fff; text-shadow: {SHADOW}; }}
+      color: #fff; text-shadow: {CFG["shadow"]}; }}
 """
     markup = f'<div id="{tid}-t">{html.escape(text)}</div>'
     js = [
@@ -102,19 +106,21 @@ def destaque(sp, W, H):
     tid, s, e = sp["id"], sp["start"], sp["end"]
     big, kicker = sp["big"], sp.get("kicker", "")
     bat = sp.get("big_at", s + 0.6)
-    size = sp.get("size") or fit(big, 103, 0.60, int(W * 0.80))
-    ky = H * sp.get("y", 17.9) / 100
-    k_size = 38
+    base = CFG["size_destaque"]
+    f = base / 103                 # escala do conjunto (103 px = medida da referência)
+    size = sp.get("size") or fit(big, base, 0.60, int(W * 0.80))
+    ky = H * sp.get("y", CFG["y_destaque"]) / 100
+    k_size = max(28, round(38 * f))
     k_top = int(ky - k_size * 0.62)
-    b_top = k_top + 56           # medido: linha de base do kicker 355 → da palavra 462
-    line_top = b_top + int(size * 0.85) + 22   # sublinhado 22 px abaixo da linha de base
+    b_top = k_top + round(56 * f)  # medido: linha de base do kicker 355 → da palavra 462
+    line_top = b_top + int(size * 0.85) + round(22 * f)   # sublinhado abaixo da linha de base
     css = f"""
     #{tid}-k {{ position: absolute; left: 0; top: {k_top}px; width: {W}px; text-align: center; white-space: nowrap;
       font-family: "Work Sans", sans-serif; font-weight: 400; font-size: {k_size}px; line-height: 1.2;
-      letter-spacing: 0.06em; color: #fff; text-shadow: {SHADOW}; opacity: 0; }}
+      letter-spacing: 0.06em; color: #fff; text-shadow: {CFG["shadow"]}; opacity: 0; }}
     #{tid}-b {{ position: absolute; left: 0; top: {b_top}px; width: {W}px; text-align: center; white-space: nowrap;
       font-family: "Poppins", sans-serif; font-weight: 700; font-size: {size}px; line-height: 1;
-      color: #fff; text-shadow: {SHADOW}; opacity: 0; }}
+      color: #fff; text-shadow: {CFG["shadow"]}; opacity: 0; }}
     #{tid}-lw {{ position: absolute; left: 0; top: {line_top}px; width: {W}px; height: 3px; display: flex; justify-content: center; }}
     #{tid}-l {{ height: 3px; background: {LINE_COLOR}; transform-origin: 0 50%; transform: scaleX(0); border-radius: 2px; }}
 """
@@ -139,7 +145,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
+    ap.add_argument("--y-leve", type=float, default=CFG["y_leve"], help="centro do título leve, %% da altura")
+    ap.add_argument("--y-destaque", type=float, default=CFG["y_destaque"], help="centro do kicker do destaque, %% da altura")
+    ap.add_argument("--size-leve", type=int, default=CFG["size_leve"])
+    ap.add_argument("--size-destaque", type=int, default=CFG["size_destaque"], help="px da palavra em negrito (kicker e espaços escalam junto)")
+    ap.add_argument("--roupa-clara", action="store_true", help="sombra escura reforçada (texto sobre camisa branca)")
     a = ap.parse_args()
+    if a.roupa_clara:
+        CFG["shadow"] = SHADOW_CLARO
+    CFG.update(y_leve=a.y_leve, y_destaque=a.y_destaque, size_leve=a.size_leve, size_destaque=a.size_destaque)
     hf = a.hf_dir.resolve()
     ensure_fonts(hf)
     page = (hf / "index.html").read_text()

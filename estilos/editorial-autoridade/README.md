@@ -11,7 +11,7 @@ falado parecido, siga esta folha do começo ao fim. Prévia visual: `folha-de-es
 ## 1. A ideia em uma frase
 
 Elegante e sóbrio: **cenário nítido (sem desfoque — preferência da cliente), texto branco pequeno e fino**, uma palavra-chave
-por vez no alto da tela, sem cores chamativas, sem emojis, sem efeitos sonoros, sem música alta.
+por vez **na altura do colo** (todo texto abaixo do queixo — preferência da cliente), sem cores chamativas, sem emojis, sem efeitos sonoros, sem música alta.
 
 ## 2. Cortes e ritmo
 
@@ -58,21 +58,21 @@ python tools/blur_fundo.py $P/edit/cortado_zoom.mp4 $P/edit/recorte/pessoa.webm 
 | Tamanho | **40 px** (em 1080 de largura) — pequena, discreta |
 | Cor | Branco `#FFFFFF`, sem contorno. Sombra: quase invisível sobre roupa escura (`0 1px 6px rgba(0,0,0,.28)`); **sobre roupa clara** (camisa branca) sombra escura difusa `0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)` |
 | Caixa | minúsculas, como falado (com pontuação) |
-| Posição | Centralizada; **centro a 63,5% da altura** (altura do peito) |
+| Posição | Centralizada; **centro a 65,5% da altura** (colo). Regra da cliente: **nenhum texto no rosto nem perto do queixo** — o topo de qualquer texto fica ≥ ~180 px abaixo do queixo mais baixo (medir: queixo ≈ 53% nos planos 1,18×/1,40×). |
 | Agrupamento | 1–3 palavras, até ~22 caracteres; troca a cada 0,5–1,5 s |
 | Animação | Nenhuma: aparece e some seco (fade de 0,05 s) |
 | Destaque de palavra | Nenhum (sem cor, sem negrito) |
 | Regra de ouro | **Some enquanto um título está na tela** — título e legenda nunca juntos. |
 
 ```bash
-python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 63.5 \
+python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 65.5 \
   --width 80 --max-words 3 --max-chars 22 --rise 0 --fade 0.05 --letter-spacing 0 \
   --shadow "0 0 12px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)" --lead 0.04 --exclude "<faixas que o make_titles_editorial imprime>"
 ```
 
-## 5. Títulos (palavra-chave no alto)
+## 5. Títulos (palavra-chave no colo)
 
-Dois tipos, alternados. Sempre **acima da cabeça**, nunca no rosto. Um título a cada ~4 s
+Dois tipos, alternados. Sempre **no colo, no mesmo lugar da legenda** (a legenda some enquanto o título aparece), nunca no rosto nem perto do queixo. *(A referência punha os títulos acima da cabeça; a cliente pediu tudo no colo — reels-02, 2026-12-05.)* Um título a cada ~4 s
 (≈12 por minuto), cada um na tela 0,8–2,2 s, intervalo mínimo ~1 s entre eles.
 
 ### 5a. "Leve" — palavra fina
@@ -80,9 +80,9 @@ Dois tipos, alternados. Sempre **acima da cabeça**, nunca no rosto. Um título 
 | Item | Valor |
 |---|---|
 | Fonte | **Poppins Light (300)** |
-| Tamanho | **88 px** (reduz sozinho se passar de 88% da largura) |
+| Tamanho | **64 px** (referência: 88 px; reduz sozinho se passar de 88% da largura) |
 | Cor | Branco, sombra suave |
-| Posição | Centralizado, **centro a 22,1% da altura** |
+| Posição | Centralizado, **centro a 65,5% da altura** (referência: 22,1%) |
 | Conteúdo | 1–2 palavras, minúsculas: o verbo/substantivo-chave da frase ("indicar", "trajetória sólida", "autoridade") |
 | Entrada / saída | Fade + desfoque 10→0 px em 0,2 s **na palavra falada** / some em 0,18 s |
 
@@ -90,8 +90,8 @@ Dois tipos, alternados. Sempre **acima da cabeça**, nunca no rosto. Um título 
 
 | Item | Valor |
 |---|---|
-| Frase de apoio (kicker) | **Work Sans Regular (400), 38 px**, espaçamento +0,06 em, minúsculas, centro a **17,9%** |
-| Palavra | **Poppins Bold (700), 103 px** (máx. 80% da largura), minúsculas, logo abaixo do kicker |
+| Frase de apoio (kicker) | **Work Sans Regular (400), 28 px** (referência 38), espaçamento +0,06 em, minúsculas, centro a **63%** (referência 17,9%) |
+| Palavra | **Poppins Bold (700), 70 px** — menor que a referência (103 px), a pedido da cliente (máx. 80% da largura), minúsculas, logo abaixo do kicker |
 | Sublinhado | **Azul-marinho `#233045`**, 3 px, **65% da largura da palavra**, centrado, 22 px abaixo da linha de base; desenha da esquerda para a direita (0,45 s) 0,25 s depois da palavra |
 | Tempo | Kicker entra quando começa a ser falado; a palavra entra no instante em que é dita (≈0,5–1,2 s depois) |
 | Conteúdo | Kicker = as palavras que levam à ideia ("forma tão", "dar às pessoas", "hora de rever o seu"); palavra = o conceito ("genérica", "argumentos", "posicionamento", "30 anos") |
@@ -100,7 +100,8 @@ Escolha do tipo: conceito central / número / fechamento → **destaque**; palav
 O último título do vídeo é um **destaque** com a ideia final ou a pergunta para o público.
 
 ```bash
-python tools/make_titles_editorial.py $H $P/edit/titulos.json
+python tools/make_titles_editorial.py $H $P/edit/titulos.json \
+  --y-leve 65.5 --y-destaque 63 --size-leve 64 --size-destaque 70 --roupa-clara   # --roupa-clara: sombra forte p/ camisa branca
 ```
 Exemplo de spec: `titulos.exemplo.json` nesta pasta.
 

@@ -43,9 +43,9 @@
     background: radial-gradient(ellipse 42px 52px at 50% 70px, #e8c3a6 98%, transparent 100%),
                 radial-gradient(ellipse 95px 150px at 50% 250px, #f4f1ec 98%, transparent 100%); }
   .map .z { position: absolute; left: 0; right: 0; text-align: center; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
-  .map .zk { top: calc(17.9% - 8px); font-family: "Work Sans"; font-size: 10px; letter-spacing: .06em; }
-  .map .zb { top: calc(17.9% + 7px); font-family: "Poppins"; font-weight: 700; font-size: 26px; }
-  .map .zc { top: calc(63.5% - 8px); font-family: "Inter"; font-size: 11px; text-shadow: 0 0 6px rgba(0,0,0,.7); }
+  .map .zk { top: calc(63% - 8px); font-family: "Work Sans"; font-size: 10px; letter-spacing: .06em; }
+  .map .zb { top: calc(63% + 5px); font-family: "Poppins"; font-weight: 700; font-size: 18px; }
+  .map .zc { top: calc(80% - 8px); font-family: "Inter"; font-size: 11px; text-shadow: 0 0 6px rgba(0,0,0,.7); }
   .map .tick { position: absolute; right: 0; width: 46px; border-top: 1px dashed rgba(255,255,255,.9); font-size: 10px; color: #fff; text-align: right; padding-right: 4px; }
   .maprow { display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
   table { width: 100%; border-collapse: collapse; font-size: 15px; }
@@ -72,7 +72,7 @@
     <div class="k">Folha de estilo · Reels falado</div>
     <h1>Editorial <span>de</span> Autoridade</h1>
   </div>
-  <p>Elegante e sóbrio: cenário nítido, texto branco fino e pequeno, uma palavra-chave por vez no alto da tela. Medido quadro a quadro no vídeo de referência.</p>
+  <p>Elegante e sóbrio: cenário nítido, texto branco fino e pequeno, tudo na altura do colo, nunca no rosto. Medido quadro a quadro no vídeo de referência.</p>
 </header>
 
 <div class="grid">
@@ -83,17 +83,17 @@
       <div>
         <h3>Título "leve"</h3>
         <div class="stage"><div class="leve" style="white-space:nowrap">trajetória sólida</div></div>
-        <div class="spec"><b>Poppins Light 300 · 88 px</b> · branco · minúsculas · centro a 22% da altura. Para uma palavra forte isolada.</div>
+        <div class="spec"><b>Poppins Light 300 · 64 px</b> · branco · minúsculas · no colo (65,5% da altura). Para uma palavra forte isolada.</div>
       </div>
       <div>
         <h3>Título "destaque"</h3>
         <div class="stage"><div class="kick">hora de rever o seu</div><div class="big">posicionamento</div></div>
-        <div class="spec"><b>Work Sans 400 · 38 px · +0,06 em</b> (frase de apoio) + <b>Poppins Bold 700 · 103 px</b> (palavra) + sublinhado azul-marinho 3 px, 65% da palavra.</div>
+        <div class="spec"><b>Work Sans 400 · 28 px · +0,06 em</b> (frase de apoio) + <b>Poppins Bold 700 · 70 px</b> (palavra, menor que a referência) + sublinhado azul-marinho 3 px, 65% da palavra.</div>
       </div>
       <div class="span2" style="grid-column: span 2;">
         <h3>Legenda</h3>
         <div class="stage" style="padding: 22px"><div class="cap">saberia explicar por</div></div>
-        <div class="spec"><b>Inter Medium 500 · 40 px</b> · branco · 1 a 3 palavras · centro a 63,5% da altura (peito) · entra e sai seco · sem destaque de cor. <b>Some enquanto um título está na tela.</b> Sobre roupa clara: sombra escura difusa para ler.</div>
+        <div class="spec"><b>Inter Medium 500 · 40 px</b> · branco · 1 a 3 palavras · centro a 65,5% da altura (colo) · entra e sai seco · sem destaque de cor. <b>Some enquanto um título está na tela.</b> Sobre roupa clara: sombra escura difusa para ler.</div>
       </div>
     </div>
   </section>
@@ -104,13 +104,12 @@
       <div class="person"></div>
       <div class="z zk">frase de apoio</div>
       <div class="z zb">palavra</div>
-      <div class="z zc">legenda curta aqui</div>
-      <div class="tick" style="top:17.9%">18%</div>
-      <div class="tick" style="top:22.1%">22%</div>
+      <div class="z zc">(legenda: mesmo lugar)</div>
       <div class="tick" style="top:30.5%">cabeça</div>
-      <div class="tick" style="top:63.5%">63,5%</div>
+      <div class="tick" style="top:53%">queixo</div>
+      <div class="tick" style="top:65.5%">65,5%</div>
     </div>
-    <p class="spec" style="margin-top:16px">Títulos sempre <b>acima da cabeça</b>, nunca no rosto. Legenda no peito.</p>
+    <p class="spec" style="margin-top:16px"><b>Todo texto no colo</b>, bem abaixo do queixo. Título e legenda no mesmo lugar, nunca juntos.</p>
   </section>
 
   <section class="card">
@@ -178,7 +177,7 @@
     <div class="donts">
       • Texto em caixa alta, negrito na legenda ou palavras coloridas<br>
       • Título e legenda ao mesmo tempo<br>
-      • Título sobre o rosto<br>
+      • Qualquer texto no rosto ou perto do queixo<br>
       • Emojis, ícones, setas, stickers<br>
       • Transições (zoom animado, deslize, flash)<br>
       • Música alta ou efeitos sonoros<br>

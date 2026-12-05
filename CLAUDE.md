@@ -116,7 +116,8 @@ Quando ela pedir "o mesmo estilo" ou mandar vídeo parecido, siga a folha do com
 - **`estilos/editorial-autoridade/`** (reels-02, vídeo no escritório): fundo NÍTIDO (a cliente não
   quer desfoque; `blur_fundo.py` só se ela pedir), zoom alternado a cada corte a partir do 4K (`zoom_cut.py`), títulos Poppins
   leve/destaque com sublinhado azul-marinho (`make_titles_editorial.py`), legenda Inter 500 40 px
-  no peito que some durante os títulos. **É o estilo atual da cliente.**
+  que some durante os títulos. **TODO texto (títulos e legendas) no colo, ≥180 px abaixo do queixo;
+  destaque menor (70 px)** — nunca no rosto. **É o estilo atual da cliente.**
 
 Estilo "Reels de autoridade" neon (referência antiga da cliente em videos/reels-01/referencia):
 ```bash
