@@ -158,7 +158,7 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 
 Estilo "Editorial de Autoridade" (folha de estilo da cliente, dez/2026): receita completa em
 `estilos/editorial-autoridade/README.md` — zoom alternado (`zoom_cut.py`), títulos leve/destaque
-(`make_titles_editorial.py`), legenda Inter 40 px a 71% da altura, seca. A cliente NÃO quer fundo desfocado.
+(`make_titles_editorial.py`), títulos menores e legenda no colo (73%/72% da altura), nada perto do rosto, legenda seca. A cliente NÃO quer fundo desfocado.
 
 ## Personalização visual
 

@@ -57,23 +57,23 @@ def fit(text: str, font: str, size: float, max_w: float) -> int:
     return int(size if w <= max_w else size * max_w / w)
 
 
-def build(sp: dict, W: int, H: int):
+def build(sp: dict, W: int, H: int, sizes=(88, 103, 38)):
     tid, s, e = sp["id"], sp["start"], sp["end"]
     cy = H * sp.get("y", 22) / 100
     max_w = W * 0.80
     css, js = [], []
     shown = []
     if sp["tipo"] == "leve":
-        size = fit(sp["texto"], "poppins-300", 88, max_w)
+        size = fit(sp["texto"], "poppins-300", sp.get("size", sizes[0]), max_w)
         css.append(f"#{tid}-p {{ position: absolute; left: 0; width: {W}px; top: {cy - size * 0.62:.0f}px; text-align: center;"
                    f" font-family: 'PoppinsE'; font-weight: 300; font-size: {size}px; line-height: 1.24; color: #fff;"
                    f" white-space: nowrap; text-shadow: {SHADOW}; opacity: 0; }}")
         markup = f'<div id="{tid}-p">{html.escape(sp["texto"].lower())}</div>'
         shown.append((f"#{tid}-p", sp["at"]))
     else:
-        size = fit(sp["texto"], "poppins-700", 103, max_w)
+        size = fit(sp["texto"], "poppins-700", sp.get("size", sizes[1]), max_w)
         word_w = text_width(sp["texto"], "poppins-700", size)
-        a_size = 38
+        a_size = sp.get("apoio_size", sizes[2])
         top_p = cy - size * 0.62
         css.append(f"#{tid}-a {{ position: absolute; left: 0; width: {W}px; top: {top_p - a_size * 1.25:.0f}px; text-align: center;"
                    f" font-family: 'WorkSansE'; font-weight: 400; font-size: {a_size}px; letter-spacing: 0.06em; line-height: 1.2;"
@@ -101,7 +101,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
+    ap.add_argument("--tamanhos", default="88,103,38", help="px de leve,palavra destaque,apoio (padrão da folha)")
+    ap.add_argument("--y", type=float, default=None, help="centro da palavra em %% da altura para TODOS os títulos")
     args = ap.parse_args()
+    sizes = tuple(int(v) for v in args.tamanhos.split(","))
 
     hf = args.hf_dir.resolve()
     page = (hf / "index.html").read_text()
@@ -120,7 +123,9 @@ def main() -> None:
         sp.setdefault("id", f"tit-{i:02d}")
         sp["start"] = round((sp["apoio_at"] if sp["tipo"] == "destaque" else sp["at"]) - 0.04, 3)
         sp["end"] = round(sp["fim"], 3)
-        css, markup, js = build(sp, W, H)
+        if args.y is not None:
+            sp["y"] = args.y
+        css, markup, js = build(sp, W, H, sizes)
         s0, tid = sp["start"], sp["id"]
         js = [re.sub(r"\}, (-?\d+\.\d+)\);$", lambda m: f"}}, {max(0.0, float(m.group(1)) - s0):.3f});", j) for j in js]
         dur = round(sp["end"] - s0, 3)

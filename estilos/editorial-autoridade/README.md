@@ -18,8 +18,8 @@ python tools/auto_edl.py $P/bruto.mov --auto-repeats --max-gap 0.45 --drop ini-f
 python vendor/video-use/helpers/render.py $P/edit/edl.json -o $P/edit/cortado.mp4 --fps 24
 python tools/zoom_cut.py $P/edit --cx 0.54 --head 0.213      # zoom 1,18× / 1,40× alternando, do 4K
 python tools/prepare_hyperframes.py $P/edit --video $P/edit/cortado_zoom.mp4 --force
-python tools/make_titles_editorial.py $H $H/titulos.json     # imprime --exclude
-python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 71 \
+python tools/make_titles_editorial.py $H $H/titulos.json --tamanhos 64,76,32 --y 73   # imprime --exclude
+python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 72 \
     --width 78 --max-words 3 --max-chars 22 --seco --lead 0.02 --exclude "<faixas dos títulos>"
 python tools/render_final.py $P/edit --sem-musica
 ```
@@ -27,6 +27,11 @@ python tools/render_final.py $P/edit --sem-musica
 `--cx`/`--head`: centro do rosto e topo da cabeça no original (fração). Com a cabeça a ~21% no
 original, o plano normal deixa a cabeça a 25% e o fechado a 30%: título leve/destaque com
 `"y": 19.5` no plano normal e `22` no fechado.
+
+**Preferência da cliente (dez/2026): TUDO no colo, abaixo do queixo** — títulos menores
+(leve 64 px, palavra 76 px, apoio 32 px) com a palavra a 73% da altura, legenda a 72%. Nunca
+texto no rosto nem perto do queixo. O `check` avisa "outside_safe_zone" (faixa Reels 14–65%):
+esperado, é escolha dela. A tabela abaixo é a folha original.
 
 ## Regras
 
