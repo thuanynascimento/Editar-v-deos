@@ -19,7 +19,7 @@ python vendor/video-use/helpers/render.py $P/edit/edl.json -o $P/edit/cortado.mp
 python tools/zoom_cut.py $P/edit --cx 0.54 --head 0.213      # zoom 1,18× / 1,40× alternando, do 4K
 python tools/prepare_hyperframes.py $P/edit --video $P/edit/cortado_zoom.mp4 --force
 python tools/make_titles_editorial.py $H $H/titulos.json     # imprime --exclude
-python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 63.5 \
+python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 71 \
     --width 78 --max-words 3 --max-chars 22 --seco --lead 0.02 --exclude "<faixas dos títulos>"
 python tools/render_final.py $P/edit --sem-musica
 ```
@@ -36,7 +36,7 @@ original, o plano normal deixa a cabeça a 25% e o fechado a 30%: título leve/d
 | Título destaque | apoio Work Sans 400 38 px +0,06 em → palavra Poppins Bold 103 px 0,5–1,2 s depois, NA palavra falada; sublinhado #233045 3 px, 65% da palavra, desenha da esquerda 0,45 s · 1,5–2,2 s |
 | Entrada / saída | fade + desfoque 0,2 s / 0,18 s |
 | Frequência | um título a cada ~4 s, alternando leve e destaque; o último é destaque |
-| Legenda | Inter Medium 500 · 40 px · branco · 1–3 palavras · centro 63,5% (peito) · seca · some enquanto há título |
+| Legenda | Inter Medium 500 · 40 px · branco · 1–3 palavras · centro 71% (meio do peito; 63,5% ficou perto do rosto) · seca · some enquanto há título |
 | Cortes | pausas > 0,45 s saem; fica a última tentativa; corte seco, sem transição |
 | Áudio | voz limpa −14 LUFS; música só se pedido |
 | Não fazer | caixa alta, negrito/cor na legenda, título no rosto, título+legenda juntos, emojis, transições, legenda > 3 palavras, terminar cortando a última palavra |
