@@ -3,7 +3,11 @@
 Elegante e sóbrio: pessoa nítida, texto branco fino e pequeno, uma palavra-chave por vez no
 alto da tela. Folha de estilo enviada pela cliente (dez/2026).
 
-**Preferência da cliente: SEM desfoque no fundo** (a folha original pede blur 14 px — ignorar).
+**Preferências da cliente (valem sobre a folha):**
+- SEM desfoque no fundo (a folha pede blur 14 px — ignorar).
+- TODO o texto no colo, longe do queixo: títulos e legendas centrados a 70 % da altura, títulos menores
+  (`--y 70 --size-leve 64 --size-destaque 76 --size-apoio 30`, legenda `--y 70`). Medir o queixo nos
+  planos fechados (Haar) e garantir que o topo do texto fique ≥ 6 % abaixo dele.
 
 ## Receita
 
@@ -15,8 +19,8 @@ P=videos/<projeto>; E=$P/edit; H=$E/hyperframes
 #   colorbalance=rs=-0.01:bs=0.01:rh=-0.04:gh=-0.005:bh=0.035,eq=saturation=0.96
 python tools/zoom_cut.py $E [--rotacao 1.5]        # alterna 1,18× (cabeça 32%) e 1,40× (cabeça 29%) por corte
 python tools/prepare_hyperframes.py $E             # (ou, se o projeto HF já existe, só re-encodar assets/video.mp4)
-python tools/make_titles_editorial.py $H $H/titulos.json   # imprime o --exclude para as legendas
-python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 63.5 \
+python tools/make_titles_editorial.py $H $H/titulos.json --y 70 --size-leve 64 --size-destaque 76 --size-apoio 30   # imprime o --exclude para as legendas
+python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 70 \
     --max-words 3 --max-chars 22 --width 76 --seco --lead 0 --exclude <faixas dos títulos>
 python tools/render_final.py $E
 ```

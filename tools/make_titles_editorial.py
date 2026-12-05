@@ -15,7 +15,11 @@ Spec JSON (lista; tempos na timeline do vídeo CORTADO):
   [{"id": "t1", "tipo": "destaque", "start": 0.0, "end": 2.2, "apoio": "a mesa da",
     "palavra": "autoridade", "palavra_at": 0.97},
    {"id": "t2", "tipo": "leve", "start": 3.67, "end": 4.9, "palavra": "espaço"}]
-  Opcionais: "y" (centro da palavra em % da altura; padrão 22), "size".
+  Opcionais: "y" (centro da palavra em % da altura), "size", "apoio_size".
+
+Posição/tamanho padrão para todos (CLI): --y 22 --size-leve 88 --size-destaque 103 --size-apoio 38
+(folha original: no alto, acima da cabeça). No colo, abaixo do queixo:
+  --y 70 --size-leve 64 --size-destaque 76 --size-apoio 30
 
 Uso:
     python tools/make_titles_editorial.py <hf_dir> titulos.json
@@ -39,6 +43,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FONT_DIR = ROOT / "estilos" / "editorial-autoridade" / "fonts"
 NAVY = "#233045"
 SHADOW = "0 2px 6px rgba(0,0,0,.28), 0 6px 26px rgba(0,0,0,.42), 0 0 60px rgba(0,0,0,.30)"
+
+DEF = {"y": 22.0, "leve": 88, "destaque": 103, "apoio": 38}
 
 FONTS = """
     @font-face { font-family: "PoppinsE"; font-weight: 300; src: url("assets/fonts/poppins-300-normal.woff2") format("woff2"); }
@@ -71,8 +77,8 @@ def fit(text: str, font: str, base: int, max_w: float) -> int:
 def leve(sp: dict, W: int, H: int):
     tid, s = sp["id"], sp["start"]
     word = sp["palavra"].lower()
-    size = fit(word, "poppins-300-normal.woff2", sp.get("size", 88), W * 0.80)
-    cy = H * sp.get("y", 22) / 100
+    size = fit(word, "poppins-300-normal.woff2", sp.get("size", DEF["leve"]), W * 0.80)
+    cy = H * sp.get("y", DEF["y"]) / 100
     css = f"""
     #{tid}-w {{ position: absolute; left: 0; width: {W}px; top: {cy - size * 0.62:.0f}px; text-align: center;
       font-family: "PoppinsE", sans-serif; font-weight: 300; font-size: {size}px; line-height: 1.24;
@@ -88,13 +94,13 @@ def destaque(sp: dict, W: int, H: int):
     tid, s = sp["id"], sp["start"]
     word = sp["palavra"].lower()
     apoio = sp.get("apoio", "").lower()
-    size = fit(word, "poppins-700-normal.woff2", sp.get("size", 103), W * 0.80)
+    size = fit(word, "poppins-700-normal.woff2", sp.get("size", DEF["destaque"]), W * 0.80)
     word_w = text_width(word, "poppins-700-normal.woff2", size)
-    a_size = 38
+    a_size = sp.get("apoio_size", DEF["apoio"])
     a_w = text_width(apoio, "work-sans-400-normal.woff2", a_size, 0.06)
     if a_w > W * 0.80:
         a_size = int(a_size * W * 0.80 / a_w)
-    cy = H * sp.get("y", 22) / 100
+    cy = H * sp.get("y", DEF["y"]) / 100
     w_top = cy - size * 0.62
     a_top = w_top - a_size * 1.05
     line_w = word_w * 0.65
@@ -126,7 +132,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
+    ap.add_argument("--y", type=float, default=22.0, help="centro da palavra, %% da altura")
+    ap.add_argument("--size-leve", type=int, default=88)
+    ap.add_argument("--size-destaque", type=int, default=103)
+    ap.add_argument("--size-apoio", type=int, default=38)
     args = ap.parse_args()
+    DEF.update(y=args.y, leve=args.size_leve, destaque=args.size_destaque, apoio=args.size_apoio)
 
     hf = args.hf_dir.resolve()
     (hf / "assets" / "fonts").mkdir(parents=True, exist_ok=True)

@@ -126,7 +126,7 @@ Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 Estilo "Editorial de Autoridade" (folha da cliente, títulos brancos finos acima da cabeça, zoom
 alternado por corte, legenda pequena no peito): receita completa em `estilos/editorial-autoridade/README.md`
 (`tools/zoom_cut.py`, `tools/make_titles_editorial.py`, `make_captions.py --seco`). A cliente NÃO quer
-desfoque no fundo.
+desfoque no fundo e quer TODO o texto (títulos e legendas) no colo, a 70% da altura, longe do queixo.
 
 Verificar e olhar antes de renderizar:
 ```bash
