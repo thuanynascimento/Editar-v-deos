@@ -20,7 +20,7 @@ Spec JSON (lista; tempos na timeline do vídeo CORTADO):
   [{"id": "t1", "style": "leve", "text": "conheceu", "start": 1.35, "end": 2.25},
    {"id": "t2", "style": "destaque", "kicker": "o momento do seu", "big": "negócio?",
     "start": 7.95, "big_at": 8.87, "end": 9.35}]
-  Opcionais: "y" (centro em % — leve 21.8, destaque 17.9 para o kicker), "size".
+  Opcionais: "y" (centro em % — leve 21.8, destaque 17.9 para o kicker), "size", "k_size" (kicker, 38).
 
 Uso:
     python tools/make_titles_editorial.py <hf_dir> titulos.json
@@ -104,9 +104,9 @@ def destaque(sp, W, H):
     bat = sp.get("big_at", s + 0.6)
     size = sp.get("size") or fit(big, 103, 0.60, int(W * 0.80))
     ky = H * sp.get("y", 17.9) / 100
-    k_size = 38
+    k_size = sp.get("k_size", 38)
     k_top = int(ky - k_size * 0.62)
-    b_top = k_top + 56           # medido: linha de base do kicker 355 → da palavra 462
+    b_top = k_top + int(k_size * 56 / 38)   # medido: linha de base do kicker 355 → da palavra 462
     line_top = b_top + int(size * 0.85) + 22   # sublinhado 22 px abaixo da linha de base
     css = f"""
     #{tid}-k {{ position: absolute; left: 0; top: {k_top}px; width: {W}px; text-align: center; white-space: nowrap;
@@ -139,7 +139,11 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
+    ap.add_argument("--shadow", default="", help="text-shadow CSS (ex.: sombra escura para texto sobre roupa clara)")
     a = ap.parse_args()
+    if a.shadow:
+        global SHADOW
+        SHADOW = a.shadow
     hf = a.hf_dir.resolve()
     ensure_fonts(hf)
     page = (hf / "index.html").read_text()

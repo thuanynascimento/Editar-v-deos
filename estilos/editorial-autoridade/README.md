@@ -54,6 +54,8 @@ python tools/blur_fundo.py $P/edit/cortado_zoom.mp4 $P/edit/recorte/pessoa.webm 
 
 ## 4. Legendas
 
+> **Preferência da cliente (2026-12-05): TODO texto (legendas e títulos) abaixo do rosto, no colo, nunca perto do queixo.** Medir o queixo no plano fechado (reels-07: ~55–59%) e usar legenda `--y 70`; títulos leve `"y": 69.5, "size": 62`, destaque `"y": 66.3, "k_size": 32, "size": 72`; `make_titles_editorial.py --shadow "0 0 16px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6)"` (texto sobre roupa clara). Isso substitui as posições no alto da seção 5.
+
 | Item | Valor |
 |---|---|
 | Fonte | **Inter Medium (500)** |

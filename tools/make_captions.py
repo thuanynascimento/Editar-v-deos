@@ -137,9 +137,11 @@ def main() -> None:
         end = spans[gi][1] + 0.35
         if nxt - spans[gi][1] < 0.6:
             end = nxt
-        for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
+        for a, b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
+            if spans[gi][0] < a < end:
                 end = a
+            if a <= spans[gi][0] < b:  # o "lead" pode abrir o grupo antes do título sair
+                spans[gi][0] = b
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
 
@@ -148,6 +150,9 @@ def main() -> None:
     cap_h = round(size * 2.6)
     top = round(H * args.y / 100 - cap_h / 2)
 
+    # grupos espremidos por um título (< 0,25 s) só piscariam na tela: saem
+    keep = [i for i, (s0, e0) in enumerate(spans) if e0 - s0 >= 0.25 or not excl]
+    groups, spans = [groups[i] for i in keep], [spans[i] for i in keep]
     groups_html, js = [], []
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
