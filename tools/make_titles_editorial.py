@@ -20,7 +20,9 @@ Spec JSON (lista; tempos na timeline do vídeo CORTADO):
   [{"id": "t1", "style": "leve", "text": "conheceu", "start": 1.35, "end": 2.25},
    {"id": "t2", "style": "destaque", "kicker": "o momento do seu", "big": "negócio?",
     "start": 7.95, "big_at": 8.87, "end": 9.35}]
-  Opcionais: "y" (centro em % — leve 21.8, destaque 17.9 para o kicker), "size".
+  Opcionais: "y" (centro em % — leve 21.8, destaque 17.9 para o kicker), "size",
+  "scale" (multiplica tamanhos; 0.75 para títulos no colo, abaixo do rosto), "line" (cor do sublinhado;
+  branco sobre roupa escura).
 
 Uso:
     python tools/make_titles_editorial.py <hf_dir> titulos.json
@@ -82,7 +84,8 @@ def fit(text: str, base: int, per_char: float, max_w: int) -> int:
 def leve(sp, W, H):
     tid, s, e = sp["id"], sp["start"], sp["end"]
     text = sp["text"]
-    size = sp.get("size") or fit(text, 88, 0.50, int(W * 0.88))
+    sc = sp.get("scale", 1.0)
+    size = sp.get("size") or fit(text, int(88 * sc), 0.50, int(W * 0.88))
     cy = H * sp.get("y", 22.1) / 100
     top = int(cy - size * 0.62)
     css = f"""
@@ -102,12 +105,13 @@ def destaque(sp, W, H):
     tid, s, e = sp["id"], sp["start"], sp["end"]
     big, kicker = sp["big"], sp.get("kicker", "")
     bat = sp.get("big_at", s + 0.6)
-    size = sp.get("size") or fit(big, 103, 0.60, int(W * 0.80))
+    sc = sp.get("scale", 1.0)   # <1 = destaque menor (ex.: 0.75 quando vai no colo, abaixo do rosto)
+    size = sp.get("size") or fit(big, int(103 * sc), 0.60, int(W * 0.80))
     ky = H * sp.get("y", 17.9) / 100
-    k_size = 38
+    k_size = round(38 * sc)
     k_top = int(ky - k_size * 0.62)
-    b_top = k_top + 56           # medido: linha de base do kicker 355 → da palavra 462
-    line_top = b_top + int(size * 0.85) + 22   # sublinhado 22 px abaixo da linha de base
+    b_top = k_top + round(56 * sc)           # medido: linha de base do kicker 355 → da palavra 462
+    line_top = b_top + int(size * 0.85) + round(22 * sc)   # sublinhado 22 px abaixo da linha de base
     css = f"""
     #{tid}-k {{ position: absolute; left: 0; top: {k_top}px; width: {W}px; text-align: center; white-space: nowrap;
       font-family: "Work Sans", sans-serif; font-weight: 400; font-size: {k_size}px; line-height: 1.2;
@@ -116,7 +120,7 @@ def destaque(sp, W, H):
       font-family: "Poppins", sans-serif; font-weight: 700; font-size: {size}px; line-height: 1;
       color: #fff; text-shadow: {SHADOW}; opacity: 0; }}
     #{tid}-lw {{ position: absolute; left: 0; top: {line_top}px; width: {W}px; height: 3px; display: flex; justify-content: center; }}
-    #{tid}-l {{ height: 3px; background: {LINE_COLOR}; transform-origin: 0 50%; transform: scaleX(0); border-radius: 2px; }}
+    #{tid}-l {{ height: 3px; background: {sp.get("line", LINE_COLOR)}; transform-origin: 0 50%; transform: scaleX(0); border-radius: 2px; }}
 """
     markup = (f'<div id="{tid}-k">{html.escape(kicker)}</div>'
               f'<div id="{tid}-b"><span id="{tid}-bs">{html.escape(big)}</span></div>'
