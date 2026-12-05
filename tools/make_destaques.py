@@ -72,6 +72,9 @@ def main() -> None:
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
     ap.add_argument("--y", type=float, default=18.0, help="centro vertical do bloco, %% da altura")
+    ap.add_argument("--closes", default="", help="faixas 'ini-fim,...' em close")
+    ap.add_argument("--y-close", type=float, default=None, help="centro vertical (%%) nos closes")
+    ap.add_argument("--escala", type=float, default=1.0, help="multiplica o tamanho das palavras e da linha pequena")
     ap.add_argument("--etiqueta", action="store_true", help="etiqueta off-white atrás da linha pequena")
     ap.add_argument("--linha-cor", default="#FFFFFF", help="cor da linha pequena (navy só com --etiqueta)")
     ap.add_argument("--fio-borda", action="store_true", help="brilho off-white em volta do fio azul")
@@ -90,8 +93,11 @@ def main() -> None:
         ws, we = find(words, it["palavra"], it.get("perto", 0))
         text = it.get("texto", it["palavra"]).lower()
         px, brk = size_for(it["tipo"], text)
+        px = round(px * args.escala)
         word_html = two_lines(text) if brk else html.escape(text)
-        y_center = round(H * it.get("y", args.y) / 100)
+        closes = [tuple(float(v) for v in r.split("-")) for r in args.closes.split(",") if r.strip()]
+        in_close = args.y_close is not None and any(a <= ws < b for a, b in closes)
+        y_center = round(H * it.get("y", args.y_close if in_close else args.y) / 100)
         if it["tipo"] == "conceito":
             s, e = max(0.0, ws - 0.35), min(dur, we + 0.6)
             blocks.append(
@@ -135,7 +141,7 @@ def main() -> None:
     .stack {{ display: flex; flex-direction: column; align-items: center; max-width: 800px; }}
     .conceito {{ font-family: "Poppins", sans-serif; font-weight: 300; color: #FFFFFF; line-height: 1.0;
       text-align: center; max-width: 800px; letter-spacing: -0.01em; text-shadow: {SHADOW}; opacity: 0; }}
-    .linha {{ font-family: "Work Sans", sans-serif; font-weight: 500; font-size: 36px; letter-spacing: 0.04em;
+    .linha {{ font-family: "Work Sans", sans-serif; font-weight: 500; font-size: {round(36 * args.escala)}px; letter-spacing: 0.04em;
       color: {args.linha_cor}; {"background: rgba(245,242,238,.85); border-radius: 6px; padding: 4px 12px;" if args.etiqueta else "text-shadow: " + SHADOW + ";"}
       margin-bottom: 14px; white-space: nowrap; opacity: 0; }}
     .impacto {{ font-family: "Poppins", sans-serif; font-weight: 700; color: #FFFFFF; line-height: 0.9;

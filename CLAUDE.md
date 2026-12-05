@@ -161,7 +161,8 @@ Velocidade: ~3× o tempo do vídeo (vídeo de 1 min ≈ 3 min). Vídeos > 2 min:
 Folha: Poppins (destaques), Open Sauce Sans 500 40px (legenda, `--anim seco --shadow "0 2px 12px rgba(36,51,71,.35)"`),
 Work Sans (linha pequena, branca e SEM etiqueta — preferência da usuária), fio navy #243347 sem borda, gold só na tela final. Fluxo: remove-background →
 `fundo_desfocado.py --closes ...` → copiar composto.mp4 para hyperframes/assets/video.mp4 →
-`make_destaques.py` (imprime o --exclude das legendas) → `make_captions.py` → render (`--musica-db 22`).
+`make_destaques.py --escala 0.8 --y 56 --y-close 59 --closes ...` (imprime o --exclude) → `make_captions.py --y 55 --y-close 58 --closes ...` → render (`--musica-db 22`).
+Posição (preferência da usuária): TODO texto no colo, bem abaixo do queixo (≥ ~14% da altura abaixo dele), também no close; destaques menores (0.8).
 Final: se termina em pergunta, a última palavra da legenda leva "?" (editar words.json); não terminar seco — manter ~1,5 s da pessoa olhando a câmera depois da fala + fade de ~1 s (imagem e som).
 Fontes: `npm pack @fontsource/{poppins,open-sauce-sans,work-sans}` extraídas em assets/fonts/<slug>/.
 

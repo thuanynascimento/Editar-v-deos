@@ -100,6 +100,8 @@ def main() -> None:
     ap.add_argument("--exclude", default="",
                     help="faixas 'ini-fim,ini-fim' (timeline do corte) cujas palavras NÃO viram legenda "
                          "(ex.: já aparecem num título grande)")
+    ap.add_argument("--closes", default="", help="faixas 'ini-fim,...' (timeline do corte) em close")
+    ap.add_argument("--y-close", type=float, default=None, help="centro vertical (%%) nos trechos de close")
     ap.add_argument("--lead", type=float, default=0.08, help="legenda aparece X s antes da 1ª palavra")
     args = ap.parse_args()
 
@@ -147,6 +149,12 @@ def main() -> None:
     cap_h = round(size * 2.6)
     top = round(H * args.y / 100 - cap_h / 2)
 
+    closes = [tuple(float(v) for v in r.split("-")) for r in args.closes.split(",") if r.strip()]
+
+    def top_at(t):
+        y = args.y_close if args.y_close is not None and any(a <= t < b for a, b in closes) else args.y
+        return round(H * y / 100 - cap_h / 2)
+
     groups_html, js = [], []
     for gi, (g, (s, e)) in enumerate(zip(groups, spans)):
         gid = f"cap-{gi}"
@@ -165,7 +173,7 @@ def main() -> None:
         fo = 0.06 if args.anim == "seco" else 0.1
         js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: {fo}, ease: "power2.in" }}, {max(s, e - fo):.3f});')
         groups_html.append(
-            f'    <div id="{gid}" class="clip grp" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0">'
+            f'    <div id="{gid}" class="clip grp" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0" style="top:{top_at(s + 0.01)}px">'
             f'<div id="{gid}-in" class="in">{" ".join(spans_html)}</div></div>')
 
     # fonte local (assets/fonts/montserrat-<peso>-normal.woff2) garante o peso exato no render
