@@ -62,6 +62,10 @@ def main():
     ap.add_argument("--line", default="#2B3446", help="cor do sublinhado do título forte")
     ap.add_argument("--zoom", type=float, default=0.0)
     ap.add_argument("--zoom-origin", type=float, default=22.0)
+    ap.add_argument("--big-max", type=int, default=104, help="tamanho máx. (px) da palavra em negrito")
+    ap.add_argument("--light-max", type=int, default=76, help="tamanho máx. (px) do título leve")
+    ap.add_argument("--kicker-size", type=int, default=40)
+    ap.add_argument("--shadow", default="0 2px 18px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25)")
     args = ap.parse_args()
 
     hf = args.hf_dir.resolve()
@@ -85,8 +89,8 @@ def main():
             ptoks = t["palavra"].split()
             times = word_times(words, ktoks + ptoks, ini, fim)
             kt, pt = times[:len(ktoks)], times[len(ktoks):]
-            size = int(t.get("size", 0)) or min(104, int(W * 0.74 / max(1, len(t["palavra"])) / 0.6))
-            ksize = 40
+            size = int(t.get("size", 0)) or min(args.big_max, int(W * 0.74 / max(1, len(t["palavra"])) / 0.6))
+            ksize = args.kicker_size
             if ktoks:
                 ks = "".join(f'<span id="{tid}-k{k}" class="kw">{html.escape(w)}</span> ' for k, w in enumerate(ktoks))
                 inner.append(f'<div class="kick" style="top:{y - size * 0.62 - ksize * 1.1:.0f}px;font-size:{ksize}px">{ks.strip()}</div>')
@@ -101,7 +105,7 @@ def main():
         else:
             toks = t["texto"].split()
             times = word_times(words, toks, ini, fim)
-            size = int(t.get("size", 0)) or min(76, int(W * 0.84 / max(1, len(t["texto"])) / 0.62))
+            size = int(t.get("size", 0)) or min(args.light_max, int(W * 0.84 / max(1, len(t["texto"])) / 0.62))
             ws = "".join(f'<span id="{tid}-w{k}" class="lw">{html.escape(w)}</span> ' for k, w in enumerate(toks))
             inner.append(f'<div class="light" style="top:{y - size * 0.62:.0f}px;font-size:{size}px">{ws.strip()}</div>')
             for k, tk in enumerate(times):
@@ -120,7 +124,7 @@ def main():
     .tt {{ position: absolute; inset: 0; }}
     .tin {{ position: absolute; inset: 0; }}
     .kick, .big, .light {{ position: absolute; left: 0; width: {W}px; text-align: center; color: {args.color};
-      white-space: nowrap; line-height: 1.2; text-shadow: 0 2px 18px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.25); }}
+      white-space: nowrap; line-height: 1.2; text-shadow: {args.shadow}; }}
     .kick {{ font-family: "WorkSansT", sans-serif; font-weight: 400; letter-spacing: 0.07em; }}
     .big {{ font-family: "PoppinsT", sans-serif; font-weight: 700; letter-spacing: -0.005em; }}
     .light {{ font-family: "PoppinsT", sans-serif; font-weight: 300; letter-spacing: 0.045em; }}

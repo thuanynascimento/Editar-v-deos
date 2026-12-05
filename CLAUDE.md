@@ -125,7 +125,10 @@ Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 
 Estilo "minimal de autoridade" (referência videos/reels-02/referencia): legenda pequena Poppins 500 no peito
 (`make_captions.py --font Poppins --weight 500 --emph-weight 500 --size 46 --y 61 --max-words 3 --max-chars 18 --exclude <faixas dos títulos>`),
-títulos no alto com `make_titulos_minimal.py $H titulos.json --y 15.5 --zoom 1.13` (imprime o `--exclude`), cortes bem secos (`--max-gap 0.3`).
+títulos com `make_titulos_minimal.py $H titulos.json --zoom 1.13` (imprime o `--exclude`), cortes bem secos (`--max-gap 0.3`).
+Preferência da cliente: legendas E títulos SEMPRE no colo, nunca no rosto nem colados no queixo (medir o queixo também nos
+trechos com zoom/inclinada): títulos `--y 57 --big-max 80 --light-max 56 --kicker-size 32`, legenda `--size 44 --y 56`,
+`--shadow "0 2px 14px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.45)"` nos dois.
 Fontes: `npm pack @fontsource/poppins @fontsource/work-sans` → `assets/fonts/poppins-<peso>-normal.woff2`, `work-sans-400-normal.woff2`.
 Vídeos do Drive: `gdown --json <pasta>` lista os ids; baixar com curl em `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`.
 
