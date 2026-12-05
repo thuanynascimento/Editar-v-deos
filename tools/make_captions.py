@@ -97,6 +97,7 @@ def main() -> None:
     ap.add_argument("--exclude", default="",
                     help="faixas 'ini-fim,ini-fim' (timeline do corte) cujas palavras NÃO viram legenda "
                          "(ex.: já aparecem num título grande)")
+    ap.add_argument("--y-ranges", default="", help="'ini-fim:y,...' centro vertical por trecho (ex.: acompanhar o zoom)")
     ap.add_argument("--rise", type=float, default=18, help="px que a legenda sobe ao entrar (0 = só fade)")
     ap.add_argument("--fade", type=float, default=0.16, help="duração do fade de entrada (s)")
     ap.add_argument("--tracking", type=float, default=-0.01, help="letter-spacing em em")
@@ -137,7 +138,7 @@ def main() -> None:
         if nxt - spans[gi][1] < 0.6:
             end = nxt
         for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
+            if spans[gi][0] < a < end:
                 end = a
         spans[gi][1] = round(min(end, nxt, root_dur), 3)
         spans[gi][0] = round(spans[gi][0], 3)
@@ -160,8 +161,11 @@ def main() -> None:
                 js.append(f'tl.fromTo("#{gid}-w{wi}", {{ y: 0, scale: 1 }}, {{ y: -10, scale: 1.04, duration: 0.14, ease: "power2.out", '
                           f'yoyo: true, repeat: 1 }}, {t:.3f});')
         js.append(f'tl.to("#{gid}-in", {{ opacity: 0, duration: 0.1, ease: "power2.in" }}, {max(s, e - 0.1):.3f});')
+        gy = next((float(y) for r in args.y_ranges.split(",") if r.strip()
+                   for (a, b), y in [(r.split(":")[0].split("-"), r.split(":")[1])] if float(a) <= s < float(b)), args.y)
+        gtop = round(H * gy / 100 - cap_h / 2)
         groups_html.append(
-            f'    <div id="{gid}" class="clip grp" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0">'
+            f'    <div id="{gid}" class="clip grp" style="top:{gtop}px" data-start="{s}" data-duration="{round(e - s, 3)}" data-track-index="0">'
             f'<div id="{gid}-in" class="in">{" ".join(spans_html)}</div></div>')
 
     # fonte local (assets/fonts/<fonte>-<peso>-normal.woff2) garante o peso exato no render

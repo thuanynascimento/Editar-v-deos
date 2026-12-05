@@ -126,10 +126,14 @@ Filtro "laranja verde" CapCut ~30%: campo `grade` do edl.json =
 Estilo "autoridade minimalista" (referência em videos/reels-02/referencia; projeto reels-02):
 ```bash
 python tools/blur_fundo.py $P/edit --sigma 7 --nitido-abaixo 1560      # depois do remove-background
-python tools/make_toptitles.py $H $H/topo.json      # títulos no topo; imprime o --exclude das legendas
-python tools/make_captions.py $H --font Poppins --weight 500 --emph-weight 500 --size 38 --y 70 \
-    --max-words 3 --max-chars 20 --rise 0 --fade 0.08 --tracking 0 --lead 0.04 --exclude <saída acima>
+YR="0-6.6:70,14.73-19.26:70,23.46-34.32:70,41.62-47.41:70"   # trechos em plano aberto (zoom 1,0)
+python tools/make_toptitles.py $H $H/topo.json --colo --y 75.5 --y-ranges "${YR//:70/:69.5}" --scale 0.68 --lead-size 30
+python tools/make_captions.py $H --font Poppins --weight 500 --emph-weight 500 --size 38 --y 76 --y-ranges "$YR" \
+    --max-words 3 --max-chars 20 --rise 0 --fade 0.08 --tracking 0 --lead 0.04 --exclude <saída do make_toptitles>
 ```
+A cliente pediu TODO texto no colo, nunca perto do queixo: destaques (`--colo`, menores) e legendas no
+mesmo lugar, 76% no plano aproximado e 70% no aberto (queixo chega a ~61% / ~55%). Com `--colo` o destaque
+some quando começa uma palavra fora dele, e a legenda nunca aparece junto com ele.
 Zoom 1,0↔1,22 alternando nos pontos de corte (`tlm.set("#base", {scale})` no index.html), sem música,
 grade `colorchannelmixer=rr=1.09:gg=1.055:bb=0.99`. Fontes Poppins em `assets/fonts/poppins-<peso>-normal.woff2`
 (npm pack @fontsource/poppins). Depois do prepare_hyperframes, conferir words.json: palavra na fronteira

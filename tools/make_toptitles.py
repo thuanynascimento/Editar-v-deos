@@ -56,6 +56,11 @@ def main():
     ap.add_argument("hf_dir", type=Path)
     ap.add_argument("spec", type=Path)
     ap.add_argument("--y", type=float, default=21.8, help="centro vertical da palavra, %% da altura")
+    ap.add_argument("--y-ranges", default="", help="'ini-fim:y,...' centro vertical por trecho")
+    ap.add_argument("--scale", type=float, default=1.0, help="multiplica o tamanho das palavras grandes")
+    ap.add_argument("--lead-size", type=float, default=36, help="px da frase pequena (em 1080)")
+    ap.add_argument("--colo", action="store_true",
+                    help="títulos no mesmo lugar da legenda: janelas curtas e --exclude cobre a janela inteira")
     ap.add_argument("--line", default="#22304f", help="cor do sublinhado")
     args = ap.parse_args()
 
@@ -74,8 +79,17 @@ def main():
         ph = it.get("lead") or it.get("word") or it["text"]
         starts.append(find(words, ph, it["t"])[0] - 0.12)
     items, js, excl = [], [], []
+    def y_at(t):
+        for r in args.y_ranges.split(","):
+            if r.strip():
+                (a, b), y = r.split(":")[0].split("-"), r.split(":")[1]
+                if float(a) <= t < float(b):
+                    return H * float(y) / 100
+        return H * args.y / 100
+
     for n, it in enumerate(spec):
         tid = f"tt{n}"
+        cy = y_at(starts[n] + 0.12)
         if "word" in it:
             ls, le, li, _ = find(words, it["lead"], it["t"]) if it.get("lead") else (None, None, None, None)
             ws, we, _, wj = find(words, it["word"], it["t"] + 0.5)
@@ -84,7 +98,9 @@ def main():
             end = max(we + it.get("hold", 0.55), ws + 1.3)
             if nxt - we > 0.5:  # pausa depois: segura até a próxima fala começar
                 end = min(max(end, nxt - 0.05), we + 1.4)
-            size = it.get("size", 92) * k
+            if args.colo:  # some quando a próxima palavra (fora do título) começa: ela vira legenda
+                end = max(min(we + 0.3, nxt - 0.02), ws + 0.6)
+            size = it.get("size", 92) * k * args.scale
             lead_html = f'<div id="{tid}-l" class="ld">{html.escape(it["lead"])}</div>' if it.get("lead") else ""
             items.append(f'    <div id="{tid}" class="tt b" style="top:{cy - size * 1.15:.0f}px">{lead_html}'
                          f'<div id="{tid}-w" class="bw" style="font-size:{size:.0f}px">{html.escape(it["word"])}'
@@ -101,7 +117,9 @@ def main():
             end = max(we + it.get("hold", 0.7), ws + 1.2)
             if nxt - we > 0.5:
                 end = min(max(end, nxt - 0.05), we + 1.5)
-            size = it.get("size", 84) * k
+            if args.colo:  # some quando a próxima palavra (fora do título) começa: ela vira legenda
+                end = max(min(we + 0.3, nxt - 0.02), ws + 0.6)
+            size = it.get("size", 84) * k * args.scale
             items.append(f'    <div id="{tid}" class="tt a" style="top:{cy - size * 0.62:.0f}px">'
                          f'<div id="{tid}-w" class="aw" style="font-size:{size:.0f}px">{html.escape(it["text"])}</div></div>')
             js.append(f'tl.fromTo("#{tid}-w", {{opacity:0, filter:"blur(5px)"}}, {{opacity:1, filter:"blur(0px)", duration:0.2, ease:"power1.out"}}, {start:.3f});')
@@ -109,13 +127,13 @@ def main():
         js.insert(len(js), f'tl.to("#{tid}", {{opacity:0, filter:"blur(4px)", duration:0.18, ease:"power1.in"}}, {end - 0.18:.3f});')
         js.insert(0, f'tl.set("#{tid}", {{opacity:1}}, {start:.3f});')
         spoken0 = (ls if "word" in it and ls is not None else ws)
-        excl.append((round(spoken0 - 0.05, 2), round(we - 0.04, 2)))
+        excl.append((round(start, 2), round(end, 2)) if args.colo else (round(spoken0 - 0.05, 2), round(we - 0.04, 2)))
         print(f"  {start:6.2f}-{end:6.2f}  {it.get('lead', '')} | {it.get('word', it.get('text'))}")
 
     faces = "".join(
         f'    @font-face {{ font-family: "PoppinsT"; font-weight: {w}; src: url("assets/fonts/poppins-{w}-normal.woff2") format("woff2"); }}\n'
         for w in (300, 400, 700))
-    shadow = "0 2px 18px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.18)"
+    shadow = "0 2px 16px rgba(0,0,0,.40), 0 1px 3px rgba(0,0,0,.30)"
     comp = f"""<!-- Títulos do topo gerados por tools/make_toptitles.py -->
 <template>
   <style>
@@ -123,7 +141,7 @@ def main():
     #root {{ position: absolute; inset: 0; background: transparent; }}
     .tt {{ position: absolute; left: 0; width: {W}px; display: flex; flex-direction: column; align-items: center;
       font-family: "PoppinsT", "Poppins", sans-serif; color: #fff; text-shadow: {shadow}; opacity: 0; }}
-    .ld {{ font-weight: 400; font-size: {36 * k:.0f}px; letter-spacing: 0.06em; opacity: 0; margin-bottom: {4 * k:.0f}px; }}
+    .ld {{ font-weight: 400; font-size: {args.lead_size * k:.0f}px; letter-spacing: 0.06em; opacity: 0; margin-bottom: {4 * k:.0f}px; }}
     .bw {{ position: relative; font-weight: 700; line-height: 1.05; letter-spacing: -0.005em; opacity: 0; white-space: nowrap; }}
     .ul {{ position: absolute; left: 17%; right: 7%; bottom: -0.1em; height: {3.5 * k:.1f}px; background: {args.line};
       transform-origin: 0 50%; transform: scaleX(0); box-shadow: none; }}
