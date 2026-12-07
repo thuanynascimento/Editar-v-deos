@@ -112,10 +112,11 @@ def main() -> None:
     words = [w for w in json.loads((hf / "assets" / "words.json").read_text()) if w["text"].strip()]
     excl = [tuple(float(v) for v in r.split("-")) for r in args.exclude.split(",") if r.strip()]
     if excl:
-        words = [w for w in words if not any(a <= w["start"] < b for a, b in excl)]
+        # tolerância de 0,06 s: palavra que começa colada no título pertence a ele (ex.: kicker "uma troca de")
+        words = [w for w in words if not any(a - 0.06 <= w["start"] < b for a, b in excl)]
         # uma faixa excluída quebra o grupo: marca pausa artificial
         for i in range(1, len(words)):
-            if any(words[i - 1]["start"] < a <= words[i]["start"] for a, _ in excl):
+            if any(words[i - 1]["start"] < a - 0.06 <= words[i]["start"] for a, _ in excl):
                 words[i]["_cut_before"] = True
 
     emph = mark_emphasis(words, args.emphasis.split(","))
@@ -137,11 +138,22 @@ def main() -> None:
         end = spans[gi][1] + 0.35
         if nxt - spans[gi][1] < 0.6:
             end = nxt
-        for a, _b in excl:  # não invade uma faixa excluída (título/encerramento no mesmo lugar)
-            if groups[gi][-1]["end"] - 0.01 <= a < end:
-                end = a
-        spans[gi][1] = round(min(end, nxt, root_dur), 3)
-        spans[gi][0] = round(spans[gi][0], 3)
+        spans[gi][1] = min(end, nxt, root_dur)
+    # REGRA DURA: legenda e título (faixa excluída) nunca na tela ao mesmo tempo.
+    # Legenda que invade o título sai 0,06 s antes dele; legenda que começaria durante o título
+    # só entra quando ele termina. Sobrou menos de 0,2 s → a legenda sai.
+    keep = []
+    for gi, (st, en) in enumerate(spans):
+        for a, b in excl:
+            if st < a < en:
+                en = a - 0.06
+            if a - 0.06 <= st < b:
+                st = b
+        if en - st >= 0.2:
+            keep.append(gi)
+        spans[gi] = [round(st, 3), round(en, 3)]
+    groups = [groups[i] for i in keep]
+    spans = [spans[i] for i in keep]
 
     shadow = "none" if args.no_shadow else (args.shadow or "0 3px 22px rgba(0,0,0,.38), 0 1px 3px rgba(0,0,0,.25)")
     tt = "uppercase" if args.uppercase else "none"

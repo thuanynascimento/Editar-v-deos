@@ -62,7 +62,7 @@ python tools/blur_fundo.py $P/edit/cortado_zoom.mp4 $P/edit/recorte/pessoa.webm 
 | Agrupamento | 1–3 palavras, até ~22 caracteres; troca a cada 0,5–1,5 s |
 | Animação | Nenhuma: aparece e some seco (fade de 0,05 s) |
 | Destaque de palavra | Nenhum (sem cor, sem negrito) |
-| Regra de ouro | **Some enquanto um título está na tela** — título e legenda nunca juntos. |
+| Regra de ouro | **Some enquanto um título está na tela** — título e legenda nunca juntos. O `make_captions.py` garante isso: a legenda sai 0,06 s antes do título e só volta depois dele (palavras que começam até 0,06 s antes do título ficam só no título). Conferir com o script de sobreposição antes de renderizar. |
 
 ```bash
 python tools/make_captions.py $H --font Inter --weight 500 --emph-weight 500 --size 40 --y 65.5 \
